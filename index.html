@@ -1,0 +1,4490 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#07060e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="滅火器">
+  <meta name="description" content="滅火器 Fire EX. 專輯封面牆。以封面瀏覽台語、國語錄音室專輯、精選輯與現場專輯，並在頁面內播放官方影音。本站不提供歌詞與音檔，播放皆導向官方平台。">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>滅火器 專輯封面牆</title>
+  <style>
+:root {
+  --bg: #07060e;
+  --bg-2: #0e0c18;
+  --elev: #161326;
+  --elev-2: #1d1830;
+  --line: rgba(255, 255, 255, 0.08);
+  --ink: #f6f3ff;
+  --muted: #b7b0c8;
+  --faint: #8a8399;
+  --cyan: #3de7ff;
+  --magenta: #ff3d9a;
+  --gold: #ffd56a;
+  --violet: #9b7dff;
+  --lime: #7cffb2;
+  --danger: #ff6b8a;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --radius: 18px;
+  --font: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC",
+    "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --cat-studio: #ff3d9a;
+  --cat-overseas: #ffd56a;
+  --cat-best: #3de7ff;
+  --cat-live: #9b7dff;
+  --cat-hybrid: #7cffb2;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  min-height: 100dvh;
+  line-height: 1.6;
+  overflow-x: hidden;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+button, input, select { font-family: inherit; }
+
+.stage {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(900px 520px at 12% -10%, rgba(255, 61, 154, 0.22), transparent 60%),
+    radial-gradient(800px 500px at 90% 0%, rgba(61, 231, 255, 0.16), transparent 62%),
+    radial-gradient(700px 480px at 50% 110%, rgba(155, 125, 255, 0.16), transparent 60%),
+    linear-gradient(180deg, #0c0a16 0%, var(--bg) 40%, #05040b 100%);
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: min(1280px, calc(100% - 32px));
+  margin: 0 auto;
+  padding-bottom: calc(48px + var(--player-bar-h, 108px));
+}
+
+header.hero {
+  padding: calc(42px + env(safe-area-inset-top, 0px)) 0 20px;
+  display: grid;
+  gap: 22px;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  letter-spacing: 0.42em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cyan);
+  text-shadow: 0 0 16px rgba(61, 231, 255, 0.45);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 58px);
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  font-weight: 800;
+  background: linear-gradient(120deg, #fff 20%, var(--cyan) 50%, var(--magenta) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tagline {
+  margin: 14px 0 0;
+  max-width: 38em;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.stat {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 16px;
+  min-width: 108px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.stat b {
+  display: block;
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--gold);
+}
+
+.stat span { color: var(--faint); font-size: 12px; }
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 8px 0 22px;
+  padding: 12px 0 14px;
+  background: linear-gradient(180deg, rgba(7, 6, 14, 0.92), rgba(7, 6, 14, 0.78) 70%, transparent);
+  backdrop-filter: blur(14px);
+  display: grid;
+  gap: 12px;
+}
+
+.search {
+  position: relative;
+}
+
+.search input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 12px 14px 12px 42px;
+  font-size: 15px;
+  outline: none;
+}
+
+.search input:focus {
+  border-color: rgba(61, 231, 255, 0.55);
+  box-shadow: 0 0 0 3px rgba(61, 231, 255, 0.12);
+}
+
+.search .icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--faint);
+  pointer-events: none;
+  display: flex;
+  width: 18px;
+  height: 18px;
+}
+.search .icon svg { width: 18px; height: 18px; display: block; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.control-aside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+#btn-playable {
+  min-width: 44px;
+  min-height: 44px;
+  --pill: var(--cyan);
+}
+
+.pill, .sort {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 7px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.pill:hover, .sort:hover { color: var(--ink); border-color: rgba(255,255,255,0.22); }
+
+.pill.is-on {
+  color: #081016;
+  background: var(--pill, var(--cyan));
+  border-color: transparent;
+  font-weight: 700;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--pill, var(--cyan)) 40%, transparent);
+}
+
+.pill .n { opacity: 0.75; margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+.sort {
+  padding: 7px 12px;
+  color: var(--ink);
+  background: var(--elev);
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  transform: translateZ(0);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  animation: rise 0.6s ease both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.card:hover, .card:focus-visible {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent, var(--cyan)) 65%, transparent),
+    0 18px 36px rgba(0, 0, 0, 0.45),
+    0 0 32px color-mix(in srgb, var(--accent, var(--cyan)) 28%, transparent);
+  outline: none;
+  z-index: 2;
+}
+
+.cover {
+  aspect-ratio: 1;
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  background: #151225;
+}
+
+.ph {
+  aspect-ratio: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 55%),
+    linear-gradient(160deg, #1a1430, #0c0a14 55%, color-mix(in srgb, var(--accent) 28%, #0a0812));
+}
+
+.ph::before {
+  content: "DAVE WANG";
+  position: absolute;
+  top: 14px;
+  right: -6px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  font-size: 18px;
+  opacity: 0.16;
+  transform: rotate(90deg);
+  transform-origin: top right;
+}
+
+.ph-cat { font-size: 11px; color: var(--accent); letter-spacing: 0.08em; }
+.ph-title { font-size: 18px; font-weight: 800; line-height: 1.25; }
+.ph-year { font-size: 13px; color: var(--gold); letter-spacing: 0.08em; }
+
+.meta {
+  padding: 10px 4px 2px;
+}
+
+.meta h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.meta p {
+  margin: 4px 0 0;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.meta p.no-src {
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 60px 16px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+footer.site-foot {
+  margin-top: 56px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 13px;
+  display: grid;
+  gap: 8px;
+}
+
+footer.site-foot strong { color: var(--muted); font-weight: 600; }
+footer.site-foot a { color: var(--cyan); }
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 3, 10, 0.62);
+  backdrop-filter: blur(8px);
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.backdrop.is-on { opacity: 1; pointer-events: auto; }
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: var(--player-bar-h, 108px);
+  height: auto;
+  width: min(460px, 100vw);
+  background: linear-gradient(180deg, #141022, #0b0a12);
+  border-left: 1px solid var(--line);
+  z-index: 21;
+  transform: translateX(104%);
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.drawer.is-on { transform: none; }
+
+.drawer-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.drawer-hd p { margin: 0; color: var(--faint); font-size: 12px; letter-spacing: 0.12em; }
+
+.close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.close:hover { border-color: var(--cyan); color: var(--cyan); }
+
+.drawer-body {
+  overflow: auto;
+  padding: 18px 18px 24px;
+  flex: 1;
+}
+
+.hero-cover {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+}
+
+.hero-cover img, .hero-cover .ph { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.drawer h2 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.en { margin: 0 0 10px; color: var(--muted); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+
+.chip {
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: rgba(255,255,255,0.06);
+  color: var(--muted);
+}
+
+.chip.accent { color: #081016; background: var(--accent, var(--cyan)); font-weight: 700; }
+
+.notes, .source {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.source a { color: var(--cyan); word-break: break-all; }
+
+.player {
+  margin: 16px 0;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--line);
+}
+
+.player h3 { margin: 0 0 8px; font-size: 14px; }
+.player .now { color: var(--gold); margin: 0 0 10px; font-size: 13px; }
+
+.embed-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  margin-bottom: 10px;
+}
+
+.embed-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.embed-wrap.spotify { aspect-ratio: auto; height: 152px; }
+
+.watch-card {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px 8px 8px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.watch-card:hover, .watch-card:focus-visible {
+  border-color: color-mix(in srgb, var(--magenta) 70%, white);
+  outline: none;
+  transform: translateY(-1px);
+}
+.watch-thumb {
+  position: relative;
+  width: 168px;
+  min-width: 168px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #1a1428;
+}
+.watch-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.watch-thumb.is-fallback img { display: none; }
+.watch-thumb-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: linear-gradient(160deg, #24182f, #120c1c);
+}
+.watch-thumb.is-fallback .watch-thumb-fallback,
+.watch-thumb-fallback:not([hidden]) {
+  display: flex;
+}
+.watch-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  pointer-events: none;
+}
+.watch-play svg {
+  width: 44px;
+  height: 44px;
+  padding: 11px 9px 11px 13px;
+  border-radius: 50%;
+  background: rgba(8, 6, 16, 0.72);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2), 0 0 22px rgba(255, 61, 154, 0.35);
+}
+.watch-card:hover .watch-play svg {
+  background: var(--magenta);
+  box-shadow: 0 0 20px rgba(255, 61, 154, 0.55);
+}
+.watch-copy { display: grid; gap: 4px; min-width: 0; }
+.watch-copy strong { font-size: 15px; line-height: 1.3; }
+.watch-copy span { color: var(--faint); font-size: 12px; }
+
+@media (max-width: 720px) {
+  .watch-card { align-items: stretch; }
+  .watch-thumb { width: 132px; min-width: 132px; }
+  .watch-copy strong { font-size: 14px; }
+}
+
+
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btns a, .btns button {
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--elev-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btns a.primary, .btns button.primary {
+  background: var(--cyan);
+  color: #081016;
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.hint {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.track-block { margin-top: 8px; }
+.track-block h3 {
+  margin: 18px 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.track-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.track {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  padding: 9px 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.lyrics-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  margin: 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1.2;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lyrics-btn:hover,
+.lyrics-btn:focus-visible {
+  color: var(--cyan);
+  border-color: rgba(61, 231, 255, 0.45);
+  background: rgba(61, 231, 255, 0.1);
+  outline: none;
+}
+
+.track:hover, .track.is-on { background: rgba(61, 231, 255, 0.08); }
+
+.track .no { color: var(--faint); font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 12px; }
+.track .tt { font-size: 14px; }
+.track .sub { display: block; color: var(--faint); font-size: 11px; margin-top: 2px; }
+.track .go { color: var(--cyan); font-size: 12px; }
+
+body.is-locked { overflow: hidden; }
+
+.album-top { margin-bottom: 8px; }
+.album-top .hero-cover { margin-bottom: 16px; }
+
+.mv-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--magenta);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+  line-height: 1.6;
+}
+.player h3 .mv-tag { margin-left: 8px; }
+.track .tt .mv-tag { margin-top: 4px; display: inline-block; }
+.track.has-mv .go { color: var(--magenta); font-weight: 700; }
+
+@media (max-width: 720px) {
+  header.hero { grid-template-columns: 1fr; padding-top: calc(22px + env(safe-area-inset-top, 0px)); }
+  .stats { justify-content: flex-start; }
+  .wall { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .drawer { width: 100vw; }
+  .drawer-hd {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #141022;
+  }
+  .close { width: 44px; height: 44px; }
+  .album-top {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .album-top .hero-cover {
+    width: 128px;
+    min-width: 128px;
+    height: 128px;
+    aspect-ratio: 1;
+    margin: 0;
+    border-radius: 12px;
+  }
+  .album-top-info { flex: 1; min-width: 0; }
+  .drawer h2 { font-size: 22px; }
+  .drawer-body { padding: 14px 14px 28px; }
+  .player { margin: 8px 0 12px; }
+  .embed-wrap { border-radius: 8px; }
+  .track { grid-template-columns: 36px 1fr auto; padding: 8px 4px; }
+  .lyrics-btn { min-width: 44px; min-height: 44px; padding: 0 6px; }
+}
+
+@media (max-width: 420px) {
+  .wrap { width: min(100% - 20px, 1280px); }
+  .hero h1 { font-size: 34px; }
+  .tagline { font-size: 13px; }
+  .pill, .sort { font-size: 12px; padding: 6px 10px; }
+}
+
+
+
+.btn-play-album {
+  appearance: none;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  background: var(--cyan);
+  color: #081016;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 22px rgba(61, 231, 255, 0.28);
+}
+.btn-play-album:hover, .btn-play-album:focus-visible {
+  outline: none;
+  filter: brightness(1.08);
+}
+.btn-play-album:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  filter: none;
+}
+.btn-play-album svg { width: 14px; height: 14px; display: block; }
+
+.track.is-external { opacity: 0.92; }
+.track.is-external .go { color: var(--faint); font-weight: 500; }
+.ext-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+  line-height: 1.6;
+}
+.track.is-playing .no { color: var(--cyan); }
+.now-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--cyan);
+  color: #081016;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+  line-height: 1.6;
+}
+
+.player-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px 16px;
+  align-items: center;
+  padding: 8px calc(14px + env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px));
+  background: linear-gradient(180deg, rgba(22, 19, 38, 0.96), rgba(8, 6, 16, 0.98));
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(16px);
+  min-height: 76px;
+}
+.player-stage {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.player-stage.is-empty { display: none; }
+.player-host {
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  position: relative;
+}
+.yt-host {
+  width: 196px;
+  max-width: 28vw;
+  aspect-ratio: 16/9;
+}
+.yt-host iframe,
+.yt-host #yt-player,
+.yt-host > div {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  pointer-events: auto;
+}
+.sp-host {
+  width: min(320px, 42vw);
+  height: 80px;
+  background: #121212;
+}
+.sp-host iframe,
+.sp-host > div {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  pointer-events: auto;
+}
+.yt-fallback {
+  width: min(420px, 52vw);
+  background: transparent;
+}
+.player-bar .watch-card {
+  padding: 4px 10px 4px 4px;
+  gap: 10px;
+}
+.player-bar .watch-thumb {
+  width: 120px;
+  min-width: 120px;
+}
+
+.player-info { min-width: 0; }
+.player-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.player-album {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.player-hint {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: var(--gold);
+  line-height: 1.45;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.player-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.05);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.player-btn svg { width: 18px; height: 18px; display: block; }
+.player-btn:hover:not(:disabled), .player-btn:focus-visible:not(:disabled) {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  outline: none;
+}
+.player-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.player-btn.play {
+  width: 48px;
+  height: 48px;
+  background: var(--cyan);
+  color: #081016;
+  border-color: transparent;
+}
+.player-btn.play:disabled {
+  opacity: 1;
+  background: rgba(255,255,255,0.10);
+  color: var(--faint);
+  box-shadow: none;
+  filter: none;
+}
+.player-btn.play:hover:not(:disabled), .player-btn.play:focus-visible:not(:disabled) {
+  color: #081016;
+  filter: brightness(1.08);
+}
+.player-btn.queue-btn {
+  width: auto;
+  padding: 0 12px;
+  border-radius: 999px;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.player-btn.queue-btn.is-on {
+  background: rgba(61, 231, 255, 0.16);
+  border-color: rgba(61, 231, 255, 0.5);
+  color: var(--cyan);
+}
+.queue-count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+.btn-resume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #081016;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(255, 213, 106, 0.28);
+}
+.btn-resume[hidden] { display: none; }
+.btn-resume:hover, .btn-resume:focus-visible {
+  outline: none;
+  filter: brightness(1.06);
+}
+
+.queue-panel-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 4px 8px;
+}
+.queue-panel-hd h3 { margin: 0; }
+.btn-add-home {
+  appearance: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(61, 231, 255, 0.45);
+  background: rgba(61, 231, 255, 0.12);
+  color: var(--cyan);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-add-home:hover, .btn-add-home:focus-visible,
+.btn-add-home.is-on {
+  outline: none;
+  background: rgba(61, 231, 255, 0.22);
+}
+.btn-add-home[hidden] { display: none; }
+.install-help {
+  margin: 0 4px 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.install-help[hidden] { display: none; }
+.install-help p { margin: 0; }
+.btn-install-action {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cyan);
+  color: #081016;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-install-action[hidden] { display: none; }
+
+.queue-panel {
+  position: absolute;
+  right: 12px;
+  bottom: calc(100% + 8px);
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(48vh, 420px);
+  overflow: auto;
+  background: linear-gradient(180deg, #171326, #0d0b16);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 10px 8px 8px;
+}
+.queue-panel h3 {
+  margin: 0 4px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--faint);
+  font-weight: 700;
+}
+.queue-empty {
+  margin: 0;
+  padding: 16px 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.queue-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.queue-item:hover, .queue-item.is-on {
+  background: rgba(61, 231, 255, 0.08);
+}
+.queue-item .qn { color: var(--faint); font-family: var(--mono); font-size: 11px; }
+.queue-item .qt { font-size: 13px; line-height: 1.3; min-width: 0; }
+.queue-item .qs { display: block; color: var(--faint); font-size: 11px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.queue-item .qg { font-size: 11px; color: var(--cyan); white-space: nowrap; }
+.queue-item.is-on .qg { color: var(--magenta); font-weight: 700; }
+
+@media (max-width: 720px) {
+  .player-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "stage stage"
+      "info controls";
+    padding: 8px calc(10px + env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) calc(10px + env(safe-area-inset-left, 0px));
+    gap: 8px 10px;
+  }
+  .player-stage { grid-area: stage; }
+  .player-info { grid-area: info; }
+  .player-controls { grid-area: controls; gap: 4px; }
+  .yt-host { width: min(240px, 100%); max-width: 100%; }
+  .sp-host { width: 100%; max-width: none; height: 80px; min-height: 80px; }
+  .yt-fallback { width: 100%; max-width: none; }
+  .player-bar .watch-thumb { width: 112px; min-width: 112px; }
+  .player-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  .player-btn.play { width: 52px; height: 52px; min-width: 52px; min-height: 52px; }
+  .player-btn.queue-btn { width: auto; min-width: 44px; padding: 0 12px; }
+  .player-btn svg { width: 20px; height: 20px; }
+  .queue-panel { right: 8px; left: 8px; width: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="stage" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Fire EX.</p>
+        <h1>滅火器 專輯封面牆</h1>
+        <p class="tagline">從《Let's Go!》到《Quarter Century》——以封面走過台語、國語錄音室專輯、精選輯與現場專輯。點進專輯看曲目，使用下方播放列在頁面內播放官方影音。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="count-albums">0</b><span>張發行</span></div>
+        <div class="stat"><b id="count-tracks">0</b><span>首曲目</span></div>
+        <div class="stat"><b id="count-shown">0</b><span>目前顯示</span></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="search">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+        <input id="q" type="search" placeholder="搜尋專輯或曲名…" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="controls">
+        <div class="pills" id="pills" role="tablist" aria-label="依分類篩選"></div>
+        <div class="control-aside">
+          <button type="button" class="pill" id="btn-playable" aria-pressed="false">只看可播</button>
+          <label>排序
+            <select id="sort" class="sort">
+              <option value="new">發行日期（新→舊）</option>
+              <option value="old">發行日期（舊→新）</option>
+              <option value="name">專輯名稱</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <main id="wall" class="wall"></main>
+    <p id="empty" class="empty" hidden>沒有符合的專輯，試試其他關鍵字或分類。</p>
+
+    <footer class="site-foot">
+      <p><strong>本站不提供歌詞與音檔，播放皆導向官方平台。</strong>不託管、不下載任何音樂或影片；封面圖僅外連官方或串流平台公開圖片，無圖則以文字色塊顯示。</p>
+      <p>資料來源：維基百科作品條目與 Apple Music、Spotify、KKBOX、YouTube 等官方或串流平台公開目錄。本頁於 2026-12-02T01:29:25+08:00 重建。</p>
+      <p>嵌入播放僅使用 YouTube（youtube-nocookie.com）與 Spotify；Apple Music、KKBOX 等僅提供跳轉。若尚無已核對的官方連結，會標示「搜尋官方平台」或「僅外部連結」。若要以本機伺服器開啟並在頁面內播放官方 MV，請使用 start.command、start.bat 或 start.sh。佈署到網站後，可在手機用「加入主畫面」安裝成 App。</p>
+    </footer>
+  </div>
+
+  <div id="backdrop" class="backdrop"></div>
+  <aside id="drawer" class="drawer" aria-hidden="true" role="dialog" aria-label="專輯詳情">
+    <div class="drawer-hd">
+      <p>專輯詳情</p>
+      <button type="button" class="close" id="close-drawer" aria-label="關閉">×</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <div id="player-bar" class="player-bar" role="region" aria-label="播放列">
+    <div id="player-stage" class="player-stage is-empty">
+      <div id="yt-host" class="player-host yt-host" hidden>
+        <div id="yt-player"></div>
+      </div>
+      <div id="sp-host" class="player-host sp-host" hidden>
+        <div id="sp-player"></div>
+      </div>
+      <div id="yt-fallback" class="player-host yt-fallback" hidden></div>
+    </div>
+    <div class="player-info">
+      <p id="player-title" class="player-title">尚未選取曲目</p>
+      <p id="player-album" class="player-album">請在專輯中點曲目，或按「播放整張專輯」</p>
+      <p id="player-hint" class="player-hint" hidden></p>
+      <button type="button" class="btn-resume" id="btn-resume" hidden>點此繼續播放</button>
+    </div>
+    <div class="player-controls">
+      <button type="button" class="player-btn" id="btn-prev" aria-label="上一首" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="18,5 8,12 18,19" fill="currentColor"/><rect x="6" y="5" width="2" height="14" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="player-btn play" id="btn-play" aria-label="播放" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 20,12 8,19" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="player-btn" id="btn-next" aria-label="下一首" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,5 16,12 6,19" fill="currentColor"/><rect x="16" y="5" width="2" height="14" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="player-btn queue-btn" id="btn-queue" aria-label="播放佇列" aria-expanded="false" aria-controls="queue-panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="2" fill="currentColor"/><rect x="4" y="11" width="16" height="2" fill="currentColor"/><rect x="4" y="16" width="11" height="2" fill="currentColor"/></svg>
+        佇列 <span id="queue-count" class="queue-count"></span>
+      </button>
+    </div>
+    <div id="queue-panel" class="queue-panel" hidden>
+      <div class="queue-panel-hd">
+        <h3>播放佇列</h3>
+        <button type="button" class="btn-add-home" id="btn-install" hidden aria-expanded="false" aria-controls="install-help">加入主畫面</button>
+      </div>
+      <div id="install-help" class="install-help" hidden>
+        <p id="install-copy"></p>
+        <button type="button" class="btn-install-action" id="btn-install-action" hidden>安裝應用程式</button>
+      </div>
+      <div id="queue-list"></div>
+    </div>
+  </div>
+
+  <script>
+window.WALL_DATA = {
+  "generated_at": "2026-12-02T01:29:25+08:00",
+  "artist": {
+    "name": "滅火器",
+    "name_en": "Fire EX."
+  },
+  "allowed_categories": [
+    "台語專輯",
+    "國語專輯",
+    "精選輯",
+    "現場專輯"
+  ],
+  "albums": [
+    {
+      "id": "R008",
+      "category": "精選輯",
+      "date": "2025-09-10",
+      "date_precision": "",
+      "title": "Fire EX. 25th Anniversary《Quarter Century》Best Album",
+      "title_en": "Quarter Century",
+      "version": "",
+      "label": "ZESTONE RECORDS",
+      "language": "",
+      "notes": "結成 25 週年日本限定精選（CD，品番 ZTTH-0104）；中文維基只有專輯名與日期、沒有曲目，曲目依 Real Sound 發行新聞稿（中英對照）並與 Tower Records 資料庫比對一致；Apple Music 查無此專輯，ZESTONE 官網為動態頁面無法取得封面圖網址，封面留空；暫無官方來源",
+      "source_url": "",
+      "cover_url": "",
+      "tracks": [
+        {
+          "key": "R008:1",
+          "disc": "",
+          "no": "1",
+          "title": "Let's Go",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:2",
+          "disc": "",
+          "no": "2",
+          "title": "Pass Away",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:3",
+          "disc": "",
+          "no": "3",
+          "title": "人生 Life",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:4",
+          "disc": "",
+          "no": "4",
+          "title": "十九 19",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:5",
+          "disc": "",
+          "no": "5",
+          "title": "惡夢9125 Nightmare 9125",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:6",
+          "disc": "",
+          "no": "6",
+          "title": "日子 Days",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:7",
+          "disc": "",
+          "no": "7",
+          "title": "舊照片 Old Picture",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:8",
+          "disc": "",
+          "no": "8",
+          "title": "站在這裡 Standing Here",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:9",
+          "disc": "",
+          "no": "9",
+          "title": "晚安台灣 Good Night! Formosa!",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:10",
+          "disc": "",
+          "no": "10",
+          "title": "海上的人 A Man On The Sea",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:11",
+          "disc": "",
+          "no": "11",
+          "title": "島嶼天光 Island's Sunrise",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:12",
+          "disc": "",
+          "no": "12",
+          "title": "頂樓天光 Sunrise On The Rooftop",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:13",
+          "disc": "",
+          "no": "13",
+          "title": "長途夜車 Southbound Night Bus",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:14",
+          "disc": "",
+          "no": "14",
+          "title": "人間條件 Human Condition",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:15",
+          "disc": "",
+          "no": "15",
+          "title": "新歌六號 My Favorite Guitar",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:16",
+          "disc": "",
+          "no": "16",
+          "title": "火山戀曲 Volcano Lover",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:17",
+          "disc": "",
+          "no": "17",
+          "title": "一百夜 Hundred Nights",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R008:18",
+          "disc": "",
+          "no": "18",
+          "title": "人生尾路 Funeral Monologue",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        }
+      ],
+      "track_count": 18,
+      "no_official_source": true
+    },
+    {
+      "id": "R005",
+      "category": "台語專輯",
+      "date": "2023-06-09",
+      "date_precision": "",
+      "title": "家和萬事興",
+      "title_en": "Human Condition",
+      "version": "",
+      "label": "火氣音樂",
+      "language": "",
+      "notes": "中文維基專輯條目獎項表列有金曲獎最佳台語專輯獎、屬台語流行音樂專輯分類；英文名依中文維基作品表「家和萬事興 Human Condition」；第 5 首合作者標記（Feat. DJ Mykal a.k.a. 林哲儀）已移除",
+      "source_url": "",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/3b/ea/b4/3beab488-b131-d864-0781-629c8d53c02a/197188942298.jpg/1000x1000bb.jpg",
+      "tracks": [
+        {
+          "key": "R005:1",
+          "disc": "",
+          "no": "1",
+          "title": "人間條件 Human Condition",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R005:2",
+          "disc": "",
+          "no": "2",
+          "title": "新歌六號 My Favorite Guitar",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R005:3",
+          "disc": "",
+          "no": "3",
+          "title": "火山戀曲 Volcano Lover",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R005:4",
+          "disc": "",
+          "no": "4",
+          "title": "一百夜 Hundred Nights",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R005:5",
+          "disc": "",
+          "no": "5",
+          "title": "新世界的光 Light of The New World",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R005:6",
+          "disc": "",
+          "no": "6",
+          "title": "來坐 Warm Welcome",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R005:7",
+          "disc": "",
+          "no": "7",
+          "title": "最後一個 The Last One",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R005:8",
+          "disc": "",
+          "no": "8",
+          "title": "給女兒 Her Wedding",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R005:9",
+          "disc": "",
+          "no": "9",
+          "title": "家和萬事興 Solo Dance at Midnight",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R005:10",
+          "disc": "",
+          "no": "10",
+          "title": "人生尾路 Funeral Monologue",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        }
+      ],
+      "track_count": 10,
+      "no_official_source": false
+    },
+    {
+      "id": "R009",
+      "category": "現場專輯",
+      "date": "2021-05-14",
+      "date_precision": "",
+      "title": "On Fire Day 2020 – Fire Next 新篇章：滅火器 20 週年演唱會",
+      "title_en": "On Fire Day 2020 – Fire Next",
+      "version": "",
+      "label": "火氣音樂",
+      "language": "",
+      "notes": "2020 年 12 月高雄 20 週年演唱會現場錄音；曲目依 Apple Music 33 首，曲名中「(FIRE NEXT Live)」與合作者標記已移除",
+      "source_url": "",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/89/de/df/89dedf90-8620-148e-2962-fa1d01be54fe/196006675165.jpg/1000x1000bb.jpg",
+      "tracks": [
+        {
+          "key": "R009:1",
+          "disc": "",
+          "no": "1",
+          "title": "新篇章",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:2",
+          "disc": "",
+          "no": "2",
+          "title": "站在這裡",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:3",
+          "disc": "",
+          "no": "3",
+          "title": "生活革命",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:4",
+          "disc": "",
+          "no": "4",
+          "title": "少年家",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:5",
+          "disc": "",
+          "no": "5",
+          "title": "欲走無路",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:6",
+          "disc": "",
+          "no": "6",
+          "title": "憂愁戀歌",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:7",
+          "disc": "",
+          "no": "7",
+          "title": "南國的風",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:8",
+          "disc": "",
+          "no": "8",
+          "title": "基隆路",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:9",
+          "disc": "",
+          "no": "9",
+          "title": "日子",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:10",
+          "disc": "",
+          "no": "10",
+          "title": "天鳥",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:11",
+          "disc": "",
+          "no": "11",
+          "title": "舊照片",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:12",
+          "disc": "",
+          "no": "12",
+          "title": "黃昏公路",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:13",
+          "disc": "",
+          "no": "13",
+          "title": "海島冒險王",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:14",
+          "disc": "",
+          "no": "14",
+          "title": "台11",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:15",
+          "disc": "",
+          "no": "15",
+          "title": "我在哪裡",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:16",
+          "disc": "",
+          "no": "16",
+          "title": "螺旋",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:17",
+          "disc": "",
+          "no": "17",
+          "title": "Let's Go",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:18",
+          "disc": "",
+          "no": "18",
+          "title": "Pass Away",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:19",
+          "disc": "",
+          "no": "19",
+          "title": "十九",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:20",
+          "disc": "",
+          "no": "20",
+          "title": "無名英雄",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:21",
+          "disc": "",
+          "no": "21",
+          "title": "百年追求",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:22",
+          "disc": "",
+          "no": "22",
+          "title": "雙城記",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:23",
+          "disc": "",
+          "no": "23",
+          "title": "一九四五",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:24",
+          "disc": "",
+          "no": "24",
+          "title": "島嶼天光",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:25",
+          "disc": "",
+          "no": "25",
+          "title": "The Light [feat. 後藤正文]",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:26",
+          "disc": "",
+          "no": "26",
+          "title": "十二月的妳",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:27",
+          "disc": "",
+          "no": "27",
+          "title": "晚安台灣",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:28",
+          "disc": "",
+          "no": "28",
+          "title": "長途夜車",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:29",
+          "disc": "",
+          "no": "29",
+          "title": "同學會",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:30",
+          "disc": "",
+          "no": "30",
+          "title": "人生",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:31",
+          "disc": "",
+          "no": "31",
+          "title": "海上的人",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:32",
+          "disc": "",
+          "no": "32",
+          "title": "石垣好朋友",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R009:33",
+          "disc": "",
+          "no": "33",
+          "title": "繼續向前行",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        }
+      ],
+      "track_count": 33,
+      "no_official_source": false
+    },
+    {
+      "id": "R004",
+      "category": "台語專輯",
+      "date": "2019-12-10",
+      "date_precision": "",
+      "title": "無名英雄",
+      "title_en": "Stand Up Like A Taiwanese",
+      "version": "",
+      "label": "火氣音樂",
+      "language": "",
+      "notes": "入圍第 31 屆金曲獎最佳台語專輯，獲最佳樂團獎；數位版 2019-12-05、實體版 2019-12-10（日期取實體）；邊界：2020-12-16 日本盤《UNSUNG HEROES》（SPACE SHOWER MUSIC，DDCB-11106，14 首）以英文曲名收錄原 10 首，加收新曲〈The Light〉（feat. 後藤正文）及〈海上的人〉〈十二月的妳〉〈長途夜車〉〈繼續向前行〉日語版，主體仍為台語，視為日本地區版不另列、不歸日語專輯；日本盤 Apple Music：",
+      "source_url": "",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/0b/c4/47/0bc4473e-c72f-2861-a3d9-e5676ba15d74/4713052739281.jpg/1000x1000bb.jpg",
+      "tracks": [
+        {
+          "key": "R004:1",
+          "disc": "",
+          "no": "1",
+          "title": "無名英雄 Stand Up Like A Taiwanese",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R004:2",
+          "disc": "",
+          "no": "2",
+          "title": "生活革命 Revolutionize the Disgusting Life",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R004:3",
+          "disc": "",
+          "no": "3",
+          "title": "雙城記 City of Sadness",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R004:4",
+          "disc": "",
+          "no": "4",
+          "title": "一九四五 1945",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R004:5",
+          "disc": "",
+          "no": "5",
+          "title": "百年追求 Cycle of Freedom Soul",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R004:6",
+          "disc": "",
+          "no": "6",
+          "title": "少年家 Juvenile",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R004:7",
+          "disc": "",
+          "no": "7",
+          "title": "海島冒險王 K2, We Too",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R004:8",
+          "disc": "",
+          "no": "8",
+          "title": "新歌五號 California Dream",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R004:9",
+          "disc": "",
+          "no": "9",
+          "title": "十二月的妳 A One and A Two",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R004:10",
+          "disc": "",
+          "no": "10",
+          "title": "航向遠方的船 Liberal Sailboat",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        }
+      ],
+      "track_count": 10,
+      "no_official_source": false
+    },
+    {
+      "id": "R007",
+      "category": "精選輯",
+      "date": "2017-04-14",
+      "date_precision": "",
+      "title": "進擊下半場",
+      "title_en": "Beginning the Second Half",
+      "version": "",
+      "label": "相信音樂／相知國際／火氣音樂",
+      "language": "",
+      "notes": "中文維基列為精選輯（21 首，跨第 1–4 張專輯選曲並收〈島嶼天光〉〈我在哪裡〉〈長途夜車〉〈Song For You〉等非原專輯曲目）；火氣音樂官網列為 Album；英文名依官網，英文維基作 Begin the Second Half",
+      "source_url": "",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/af/04/12/af041287-6bf2-c676-485a-6fd189dab34f/4713052732107.jpg/1000x1000bb.jpg",
+      "tracks": [
+        {
+          "key": "R007:1",
+          "disc": "",
+          "no": "1",
+          "title": "Song For You",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:2",
+          "disc": "",
+          "no": "2",
+          "title": "Let's Go",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:3",
+          "disc": "",
+          "no": "3",
+          "title": "Passaway",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:4",
+          "disc": "",
+          "no": "4",
+          "title": "惡夢9125 Nightmare 9125",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:5",
+          "disc": "",
+          "no": "5",
+          "title": "日子 Days",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:6",
+          "disc": "",
+          "no": "6",
+          "title": "舊照片 Old Picture",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:7",
+          "disc": "",
+          "no": "7",
+          "title": "夏天結束以前 Before the end of Summer",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:8",
+          "disc": "",
+          "no": "8",
+          "title": "南國的風 Southern Wind",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:9",
+          "disc": "",
+          "no": "9",
+          "title": "黃昏公路 Dusk Freeway",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:10",
+          "disc": "",
+          "no": "10",
+          "title": "海上的人 A man on the sea",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:11",
+          "disc": "",
+          "no": "11",
+          "title": "晚安台灣 Good Night! Formosa!",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:12",
+          "disc": "",
+          "no": "12",
+          "title": "島嶼天光 Island Sunrise",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:13",
+          "disc": "",
+          "no": "13",
+          "title": "我在哪裡 Where Am I",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:14",
+          "disc": "",
+          "no": "14",
+          "title": "欲走無路 Going Nowhere",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:15",
+          "disc": "",
+          "no": "15",
+          "title": "憂愁戀歌 Supernova Lover",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:16",
+          "disc": "",
+          "no": "16",
+          "title": "頂樓天光 Sunrise on the Rooftop",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:17",
+          "disc": "",
+          "no": "17",
+          "title": "十九 19",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:18",
+          "disc": "",
+          "no": "18",
+          "title": "人生 Life",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:19",
+          "disc": "",
+          "no": "19",
+          "title": "站在這裡 Standing Here",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:20",
+          "disc": "",
+          "no": "20",
+          "title": "長途夜車 Southbound Night Bus",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R007:21",
+          "disc": "",
+          "no": "21",
+          "title": "繼續向前行 Keep on Going",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        }
+      ],
+      "track_count": 21,
+      "no_official_source": false
+    },
+    {
+      "id": "R003",
+      "category": "台語專輯",
+      "date": "2016-03-25",
+      "date_precision": "",
+      "title": "REBORN",
+      "title_en": "REBORN",
+      "version": "",
+      "label": "火氣音樂",
+      "language": "",
+      "notes": "入圍第 28 屆金曲獎最佳台語專輯；發行公司：相知國際、索尼音樂；邊界：2016-06-08 日本盤（SPACE SHOWER MUSIC，DDCB-11105，14 首）加收新曲〈残像モーション〉（feat. 磯部正文）及〈晚安台灣〉〈島嶼天光〉日語版，其餘 11 首與台灣版相同（缺〈今天喝酒了〉），中文維基作品表將日本盤列入精選輯，但本表視為同專輯的日本地區版不另列；日本盤 Apple Music：",
+      "source_url": "",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b0/3a/20/b03a20cb-a2e1-202a-645f-e5b6c6aee42a/889853182329.jpg/1000x1000bb.jpg",
+      "tracks": [
+        {
+          "key": "R003:1",
+          "disc": "",
+          "no": "1",
+          "title": "基隆路 Keelung Road",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R003:2",
+          "disc": "",
+          "no": "2",
+          "title": "最後兩禮拜 Last Two Weeks",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R003:3",
+          "disc": "",
+          "no": "3",
+          "title": "Don't You Fight",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R003:4",
+          "disc": "",
+          "no": "4",
+          "title": "十字路口 Crossroad",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R003:5",
+          "disc": "",
+          "no": "5",
+          "title": "台11 Highway 11",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R003:6",
+          "disc": "",
+          "no": "6",
+          "title": "南國的風 Southern Wind",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R003:7",
+          "disc": "",
+          "no": "7",
+          "title": "新歌四號 You Give Love a Good Name",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R003:8",
+          "disc": "",
+          "no": "8",
+          "title": "今天喝酒了 Beer in da House",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R003:9",
+          "disc": "",
+          "no": "9",
+          "title": "繼續向前行 Keep on Going",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R003:10",
+          "disc": "",
+          "no": "10",
+          "title": "石垣好朋友 Re:Hello",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R003:11",
+          "disc": "",
+          "no": "11",
+          "title": "最後一個 To Her",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R003:12",
+          "disc": "",
+          "no": "12",
+          "title": "早安台灣 A New Day",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        }
+      ],
+      "track_count": 12,
+      "no_official_source": false
+    },
+    {
+      "id": "R002",
+      "category": "台語專輯",
+      "date": "2013-05-07",
+      "date_precision": "",
+      "title": "再會！青春",
+      "title_en": "Goodbye You!th",
+      "version": "",
+      "label": "有料音樂",
+      "language": "",
+      "notes": "入圍第 25 屆金曲獎最佳台語專輯；發行公司：索尼音樂；Apple Music 有兩個頁面（℗ ULOUD MUSIC 版與後來 ℗ 初初有限公司版，屬版權轉移，曲目相同），cover 取原 ULOUD 版；另一頁：",
+      "source_url": "",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Music2/v4/d8/b5/22/d8b52252-8abb-baa1-684c-5229ca902b5a/888002319500.jpg/1000x1000bb.jpg",
+      "tracks": [
+        {
+          "key": "R002:1",
+          "disc": "",
+          "no": "1",
+          "title": "再會！青春 Goodbye You!th",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R002:2",
+          "disc": "",
+          "no": "2",
+          "title": "欲走無路 Going Nowhere",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R002:3",
+          "disc": "",
+          "no": "3",
+          "title": "天鳥 Free Bird",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R002:4",
+          "disc": "",
+          "no": "4",
+          "title": "新歌三號 New Song No.3",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R002:5",
+          "disc": "",
+          "no": "5",
+          "title": "同學會 After These Years",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R002:6",
+          "disc": "",
+          "no": "6",
+          "title": "無力者哀歌 Shattered Dreams",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R002:7",
+          "disc": "",
+          "no": "7",
+          "title": "頂樓天光 Sunrise on the Rooftop",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R002:8",
+          "disc": "",
+          "no": "8",
+          "title": "心內話 Bottom of My Heart",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R002:9",
+          "disc": "",
+          "no": "9",
+          "title": "憂愁戀歌 Supernova Lover",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R002:10",
+          "disc": "",
+          "no": "10",
+          "title": "崩潰世代 Broken Generation",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R002:11",
+          "disc": "",
+          "no": "11",
+          "title": "我的廢人朋友 Good For Nothing",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        }
+      ],
+      "track_count": 11,
+      "no_official_source": false
+    },
+    {
+      "id": "R001",
+      "category": "台語專輯",
+      "date": "2009-10-01",
+      "date_precision": "",
+      "title": "海上的人",
+      "title_en": "Standing Here",
+      "version": "",
+      "label": "有料音樂",
+      "language": "",
+      "notes": "台語為主：維基與官方都沒有逐曲標示語言；英文名依火氣音樂官網「海上的人 Standing Here」，英文維基作 A Man on the Sea；中文維基專輯條目 infobox 名稱誤作「站在這裡」；發行公司：喜瑪拉雅音樂",
+      "source_url": "",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/c3/f5/83/mzi.avfqkdug.jpg/1000x1000bb.jpg",
+      "tracks": [
+        {
+          "key": "R001:1",
+          "disc": "",
+          "no": "1",
+          "title": "惡夢9125 Nightmare 9125",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R001:2",
+          "disc": "",
+          "no": "2",
+          "title": "日子 Days",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R001:3",
+          "disc": "",
+          "no": "3",
+          "title": "自由路 Freedom",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R001:4",
+          "disc": "",
+          "no": "4",
+          "title": "舊照片 Old Picture",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R001:5",
+          "disc": "",
+          "no": "5",
+          "title": "晚安台灣 Good Night! Formosa!",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R001:6",
+          "disc": "",
+          "no": "6",
+          "title": "黃昏公路 Dusk Freeway",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R001:7",
+          "disc": "",
+          "no": "7",
+          "title": "夏天結束以前 Before the end of Summer",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R001:8",
+          "disc": "",
+          "no": "8",
+          "title": "你家爆炸我沒有哭 I didn't cry while your house Boom!!",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R001:9",
+          "disc": "",
+          "no": "9",
+          "title": "朋友歌 Friend Song",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R001:10",
+          "disc": "",
+          "no": "10",
+          "title": "船長 Captain",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R001:11",
+          "disc": "",
+          "no": "11",
+          "title": "海上的人 A man on the sea",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R001:12",
+          "disc": "",
+          "no": "12",
+          "title": "站在這裡 Standing Here",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        }
+      ],
+      "track_count": 12,
+      "no_official_source": false
+    },
+    {
+      "id": "R006",
+      "category": "國語專輯",
+      "date": "2007-07-10",
+      "date_precision": "",
+      "title": "Let's Go!",
+      "title_en": "Let's Go!",
+      "version": "",
+      "label": "有料音樂",
+      "language": "",
+      "notes": "首張專輯；國語為主：中央社 2018 年專訪中楊大正表示首張專輯「台語歌只有 4 首」，故歸國語（混語專輯，含 4 首台語歌）；Apple Music 標題作「衝啦!」，日期作 2007-01-01（佔位日期），版權標示 ℗ 2007 FIRE EX.；HitFM 資料標題作「衝啦！ (Let's Go！)」，發行公司作小白兔橘子唱片（經銷）；曲名依維基中英對照（Apple 只用英文或中文其中一種）",
+      "source_url": "",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/ae/1b/37/ae1b37cc-9fde-59d8-7735-b750d85e69d0/Cover.jpg/1000x1000bb.jpg",
+      "tracks": [
+        {
+          "key": "R006:1",
+          "disc": "",
+          "no": "1",
+          "title": "前戲 Intro",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R006:2",
+          "disc": "",
+          "no": "2",
+          "title": "爆衝吧 Let's Go",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R006:3",
+          "disc": "",
+          "no": "3",
+          "title": "死掉的過去 Passaway",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R006:4",
+          "disc": "",
+          "no": "4",
+          "title": "站起來我的朋友 Wake Up My Friend",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R006:5",
+          "disc": "",
+          "no": "5",
+          "title": "新歌一號 New Song 1",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R006:6",
+          "disc": "",
+          "no": "6",
+          "title": "螺旋 Circle",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R006:7",
+          "disc": "",
+          "no": "7",
+          "title": "悲歌 Sad Song",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R006:8",
+          "disc": "",
+          "no": "8",
+          "title": "人生 Life",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R006:9",
+          "disc": "",
+          "no": "9",
+          "title": "新歌二號 New Song 2",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R006:10",
+          "disc": "",
+          "no": "10",
+          "title": "革命 Revolution",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R006:11",
+          "disc": "",
+          "no": "11",
+          "title": "麻痺 Paralyze",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R006:12",
+          "disc": "",
+          "no": "12",
+          "title": "我們的墮落 Our Fall",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R006:13",
+          "disc": "",
+          "no": "13",
+          "title": "十九 19",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R006:14",
+          "disc": "",
+          "no": "14",
+          "title": "光明的路 The Road to Brightness",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        },
+        {
+          "key": "R006:15",
+          "disc": "",
+          "no": "15",
+          "title": "我在哪裡 Where Am I",
+          "version_note": "",
+          "section": "",
+          "performers": ""
+        }
+      ],
+      "track_count": 15,
+      "no_official_source": false
+    }
+  ]
+};
+window.WALL_LINKS = {
+  "albums": {
+    "R001": {
+      "spotify_album_id": "4ZD1WEvL6ittHAtZRQ3Rz8",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%B5%B7%E4%B8%8A%E7%9A%84%E4%BA%BA/375430900",
+      "kkbox_url": "https://www.kkbox.com/tw/tc/album/8rYuQ6QrLZoqPOAXJp"
+    },
+    "R002": {
+      "spotify_album_id": "5gXr1786DQhbLoF09hVflM",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%86%8D%E6%9C%83-%E9%9D%92%E6%98%A5/642522360",
+      "kkbox_url": "https://www.kkbox.com/tw/tc/album/8lwIYyyOIXErSUn-C6"
+    },
+    "R003": {
+      "spotify_album_id": "1cLCS4B47wSO2mK1dAS0my",
+      "apple_music_url": "https://music.apple.com/tw/album/reborn/1547226812",
+      "kkbox_url": "https://www.kkbox.com/tw/tc/album/GlQzlFVws-18COIfck"
+    },
+    "R004": {
+      "spotify_album_id": "4i5HmUWEaAKJtTNZF5WtjX",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%84%A1%E5%90%8D%E8%8B%B1%E9%9B%84/1547581059",
+      "kkbox_url": "https://www.kkbox.com/tw/tc/album/0rFJrGgdHaJ6kGNqJd"
+    },
+    "R005": {
+      "spotify_album_id": "1tZ4awYGvCSGXEUskU7tPY",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%AE%B6%E5%92%8C%E8%90%AC%E4%BA%8B%E8%88%88/1689536430",
+      "kkbox_url": "https://www.kkbox.com/tw/tc/album/DY32ZHjNI9ARXyRU1d"
+    },
+    "R006": {
+      "spotify_album_id": "50GLf0QKXjyGrtYampuNgk",
+      "apple_music_url": "https://music.apple.com/tw/album/%E8%A1%9D%E5%95%A6/572183014",
+      "kkbox_url": "https://www.kkbox.com/tw/tc/album/9Y2vUf03pTG8J4INpf"
+    },
+    "R007": {
+      "spotify_album_id": "2PkESw7qmj3Vc4X2R4KSPy",
+      "apple_music_url": "https://music.apple.com/tw/album/%E9%80%B2%E6%93%8A%E4%B8%8B%E5%8D%8A%E5%A0%B4/1547226960",
+      "kkbox_url": "https://www.kkbox.com/tw/tc/album/1Z0yoH13k0A9tAu0aW"
+    },
+    "R009": {
+      "spotify_album_id": "532hWhfn2zgxbdJ1zDF7zC",
+      "apple_music_url": "https://music.apple.com/tw/album/on-fire-day-2020-fire-next-%E6%96%B0%E7%AF%87%E7%AB%A0-%E6%BB%85%E7%81%AB%E5%99%A820-%E9%80%B1%E5%B9%B4%E6%BC%94%E5%94%B1%E6%9C%83/1566841400",
+      "kkbox_url": "https://www.kkbox.com/tw/tc/album/WqI7kl4YG8C8mj762v"
+    }
+  },
+  "tracks": {
+    "R001:1": {
+      "spotify_track_id": "1xdVxtzTx52YolONXeTtH6",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%83%A1%E5%A4%A29125/375430900?i=375431125"
+    },
+    "R001:2": {
+      "spotify_track_id": "6dHsjlQot0SBbFb9KcK6Cg",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%97%A5%E5%AD%90/375430900?i=375431195"
+    },
+    "R001:3": {
+      "spotify_track_id": "4T4sCoOjUTgiCfNOs3KjLn",
+      "apple_music_url": "https://music.apple.com/tw/album/%E8%87%AA%E7%94%B1%E8%B7%AF/375430900?i=375431208"
+    },
+    "R001:4": {
+      "spotify_track_id": "0oYI5aeCrc1BrWszN3HijK",
+      "apple_music_url": "https://music.apple.com/tw/album/%E8%88%8A%E7%85%A7%E7%89%87/375430900?i=375431217"
+    },
+    "R001:5": {
+      "spotify_track_id": "2Rzoun1He40QKUJUwJOyzN",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%99%9A%E5%AE%89%E5%8F%B0%E7%81%A3/375430900?i=375431240"
+    },
+    "R001:6": {
+      "spotify_track_id": "0Mw3nNVGg2ACz11LTSkbyr",
+      "apple_music_url": "https://music.apple.com/tw/album/%E9%BB%83%E6%98%8F%E5%85%AC%E8%B7%AF/375430900?i=375431244"
+    },
+    "R001:7": {
+      "spotify_track_id": "1VwJRlOi4v2bRcO6E0Gczz",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%A4%8F%E5%A4%A9%E7%B5%90%E6%9D%9F%E4%BB%A5%E5%89%8D/375430900?i=375431321"
+    },
+    "R001:8": {
+      "spotify_track_id": "6Xezm2SDeSHbszeukbBusw",
+      "apple_music_url": "https://music.apple.com/tw/album/%E4%BD%A0%E5%AE%B6%E7%88%86%E7%82%B8%E6%88%91%E6%B2%92%E6%9C%89%E5%93%AD/375430900?i=375431371"
+    },
+    "R001:9": {
+      "spotify_track_id": "2GzWZeTl61xVQpDWGjSq6t",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%9C%8B%E5%8F%8B%E6%AD%8C/375430900?i=375431387"
+    },
+    "R001:10": {
+      "spotify_track_id": "3htYGEZmsh4JmDE7LTRXJA",
+      "apple_music_url": "https://music.apple.com/tw/album/%E8%88%B9%E9%95%B7/375430900?i=375431389"
+    },
+    "R001:11": {
+      "spotify_track_id": "7aPTQiDXxxZbCqn2ei29h4",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%B5%B7%E4%B8%8A%E7%9A%84%E4%BA%BA/375430900?i=375431427"
+    },
+    "R001:12": {
+      "spotify_track_id": "59db5FU7Nrjl7UhSO5VYqF",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%AB%99%E5%9C%A8%E9%80%99%E8%A3%A1/375430900?i=375431482"
+    },
+    "R002:1": {
+      "spotify_track_id": "5wMtNaFrhG3cyreGze4cq3",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%86%8D%E6%9C%83-%E9%9D%92%E6%98%A5/642522360?i=642522749"
+    },
+    "R002:2": {
+      "spotify_track_id": "6sIYMWGjH0cwWJ3Yl6nOeI",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%AC%B2%E8%B5%B0%E7%84%A1%E8%B7%AF/642522360?i=642522758"
+    },
+    "R002:3": {
+      "spotify_track_id": "2JE2KC5bQMbrFZVpv461pl",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%A4%A9%E9%B3%A5/642522360?i=642522800"
+    },
+    "R002:4": {
+      "spotify_track_id": "4D6vVizR9TcE0B8wU5Pogv",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%96%B0%E6%AD%8C%E4%B8%89%E8%99%9F/642522360?i=642522801"
+    },
+    "R002:5": {
+      "spotify_track_id": "29q6f3zWmlp3cbEQpoZLyX",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%90%8C%E5%AD%B8%E6%9C%83/642522360?i=642522802"
+    },
+    "R002:6": {
+      "spotify_track_id": "1CvHxZblSUfUo0gJO9cdQR",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%84%A1%E5%8A%9B%E8%80%85%E5%93%80%E6%AD%8C/642522360?i=642522803"
+    },
+    "R002:7": {
+      "spotify_track_id": "2K2aM3ppTJaUMuV94U7nuG",
+      "apple_music_url": "https://music.apple.com/tw/album/%E9%A0%82%E6%A8%93%E5%A4%A9%E5%85%89/642522360?i=642522804"
+    },
+    "R002:8": {
+      "spotify_track_id": "0o4v6FDrH8zyuCW7iAMKcr",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%BF%83%E5%85%A7%E8%A9%B1/642522360?i=642522805"
+    },
+    "R002:9": {
+      "spotify_track_id": "6g2FHgORAcFugenvqHQZBt",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%86%82%E6%84%81%E6%88%80%E6%AD%8C/642522360?i=642522806"
+    },
+    "R002:10": {
+      "spotify_track_id": "4dxKaT1hq3O3hbzDOScXWS",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%B4%A9%E6%BD%B0%E4%B8%96%E4%BB%A3/642522360?i=642522807"
+    },
+    "R002:11": {
+      "spotify_track_id": "01iAQdXfgowlEYH1bclsTS",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%88%91%E7%9A%84%E5%BB%A2%E4%BA%BA%E6%9C%8B%E5%8F%8B/642522360?i=642522808"
+    },
+    "R003:1": {
+      "spotify_track_id": "5da19HOvrEhFTeiaUVVTJk",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%9F%BA%E9%9A%86%E8%B7%AF/1547226812?i=1547226966"
+    },
+    "R003:2": {
+      "spotify_track_id": "4Jjwndyf79kKryiAAm9OFw",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%9C%80%E5%BE%8C%E5%85%A9%E7%A6%AE%E6%8B%9C/1547226812?i=1547226972"
+    },
+    "R003:3": {
+      "youtube_video_id": "ZNaffziTL9A",
+      "spotify_track_id": "1n7VAGHoyHnmEc2GU2DuxO",
+      "apple_music_url": "https://music.apple.com/tw/album/dont-you-fight-feat-%E7%B4%B0%E7%BE%8E%E6%AD%A6%E5%A3%AB/1547226812?i=1547227119"
+    },
+    "R003:4": {
+      "youtube_video_id": "HfboDBASKZ4",
+      "spotify_track_id": "7283Sy9rIbI2BGM7c5Qjzm",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%8D%81%E5%AD%97%E8%B7%AF%E5%8F%A3/1547226812?i=1547227123"
+    },
+    "R003:5": {
+      "youtube_video_id": "EGZyecHCxAc",
+      "spotify_track_id": "3ocv91ZQgEkXGmfb97V0YA",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%8F%B011/1547226812?i=1547227127"
+    },
+    "R003:6": {
+      "spotify_track_id": "5zu3N8qaD7jiKGY0AnP7ix",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%8D%97%E5%9C%8B%E7%9A%84%E9%A2%A8/1547226812?i=1547227132"
+    },
+    "R003:7": {
+      "spotify_track_id": "2RW04U0c3l7sfqEXfGuJVd",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%96%B0%E6%AD%8C%E5%9B%9B%E8%99%9F/1547226812?i=1547227135"
+    },
+    "R003:8": {
+      "spotify_track_id": "3z5L3IYpaqv1JWOlizkLag",
+      "apple_music_url": "https://music.apple.com/tw/album/%E4%BB%8A%E5%A4%A9%E5%96%9D%E9%85%92%E4%BA%86/1547226812?i=1547227139"
+    },
+    "R003:9": {
+      "youtube_video_id": "QMYN8ch1WGc",
+      "spotify_track_id": "6DuyAYmR87yrDyglSVTRRs",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%B9%BC%E7%BA%8C%E5%90%91%E5%89%8D%E8%A1%8C/1547226812?i=1547227144"
+    },
+    "R003:10": {
+      "youtube_video_id": "tqXD72qsi-M",
+      "spotify_track_id": "1kV2ZeNoe31FtDni1167bo",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%9F%B3%E5%9E%A3%E5%A5%BD%E6%9C%8B%E5%8F%8B/1547226812?i=1547227329"
+    },
+    "R003:11": {
+      "spotify_track_id": "6CyIdlZSkx1i1HXgCRoY2B",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%9C%80%E5%BE%8C%E4%B8%80%E5%80%8B/1547226812?i=1547227335"
+    },
+    "R003:12": {
+      "youtube_video_id": "LP-KBa12Kzc",
+      "spotify_track_id": "0pWR76OgktHsEF6UJ26RDD",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%97%A9%E5%AE%89%E5%8F%B0%E7%81%A3/1547226812?i=1547227338"
+    },
+    "R004:1": {
+      "youtube_video_id": "nnkrwMBK6lQ",
+      "spotify_track_id": "5NMdFuqLmeodR4atAYZLur",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%84%A1%E5%90%8D%E8%8B%B1%E9%9B%84/1547581059?i=1547581064"
+    },
+    "R004:2": {
+      "spotify_track_id": "6ELtGwj9wJWjSA5y5CJv5P",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%94%9F%E6%B4%BB%E9%9D%A9%E5%91%BD/1547581059?i=1547581073"
+    },
+    "R004:3": {
+      "spotify_track_id": "3VfBIRlIWt7wPtETkkbt7o",
+      "apple_music_url": "https://music.apple.com/tw/album/%E9%9B%99%E5%9F%8E%E8%A8%98/1547581059?i=1547581079"
+    },
+    "R004:4": {
+      "youtube_video_id": "M9m_peQvgO8",
+      "spotify_track_id": "0pMmzh2piLmcug8kYJaKia",
+      "apple_music_url": "https://music.apple.com/tw/album/%E4%B8%80%E4%B9%9D%E5%9B%9B%E4%BA%94/1547581059?i=1547581083"
+    },
+    "R004:5": {
+      "youtube_video_id": "y-iJTwO3ntU",
+      "spotify_track_id": "5NW8bGkXeG7aqeCuAWD80k",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%99%BE%E5%B9%B4%E8%BF%BD%E6%B1%82/1547581059?i=1547581207"
+    },
+    "R004:6": {
+      "spotify_track_id": "0lDcJCfXyL31G0KhB7Yc1F",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%B0%91%E5%B9%B4%E5%AE%B6/1547581059?i=1547581210"
+    },
+    "R004:7": {
+      "youtube_video_id": "iSDf-e7S6kw",
+      "spotify_track_id": "5qaw8gXGU5IZ1Z44ZkudvB",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%B5%B7%E5%B3%B6%E5%86%92%E9%9A%AA%E7%8E%8B/1547581059?i=1547581213"
+    },
+    "R004:8": {
+      "youtube_video_id": "U9hE04Ahwg8",
+      "spotify_track_id": "1eM4VmGYyIH4oKJbojZYNM",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%96%B0%E6%AD%8C%E4%BA%94%E8%99%9F/1547581059?i=1547581218"
+    },
+    "R004:9": {
+      "youtube_video_id": "SxbW2uGTWxU",
+      "spotify_track_id": "7h98H5lDNyIuA75pTKeF4E",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%8D%81%E4%BA%8C%E6%9C%88%E7%9A%84%E5%A6%B3/1547581059?i=1547581220"
+    },
+    "R004:10": {
+      "spotify_track_id": "3YXUf0nq1mJTPYJmnSPbvd",
+      "apple_music_url": "https://music.apple.com/tw/album/%E8%88%AA%E5%90%91%E9%81%A0%E6%96%B9%E7%9A%84%E8%88%B9/1547581059?i=1547581225"
+    },
+    "R005:1": {
+      "youtube_video_id": "Jl_NzFPVlJk",
+      "spotify_track_id": "68C5YDFHwHRpZ9Y3Ig3gRl",
+      "apple_music_url": "https://music.apple.com/tw/album/%E4%BA%BA%E9%96%93%E6%A2%9D%E4%BB%B6/1689536430?i=1689536432"
+    },
+    "R005:2": {
+      "youtube_video_id": "dWMuA-lyF2A",
+      "spotify_track_id": "3f6GFf9apFMfcJP5iOP3ga",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%96%B0%E6%AD%8C%E5%85%AD%E8%99%9F/1689536430?i=1689536434"
+    },
+    "R005:3": {
+      "youtube_video_id": "ue3upJpXOy8",
+      "spotify_track_id": "5fZanjnTAAoPiV75h6iZjQ",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%81%AB%E5%B1%B1%E6%88%80%E6%9B%B2/1689536430?i=1689536440"
+    },
+    "R005:4": {
+      "spotify_track_id": "6DGLxQYdFTvraOQAGWWym0",
+      "apple_music_url": "https://music.apple.com/tw/album/%E4%B8%80%E7%99%BE%E5%A4%9C/1689536430?i=1689536441"
+    },
+    "R005:5": {
+      "spotify_track_id": "6xQwlg2XiKGXMsdMsfFyHF",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%96%B0%E4%B8%96%E7%95%8C%E7%9A%84%E5%85%89-feat-dj-mykal-a-k-a-%E6%9E%97%E5%93%B2%E5%84%80/1689536430?i=1689536686"
+    },
+    "R005:6": {
+      "spotify_track_id": "5sglS2NwbyenP6et1mLXgm",
+      "apple_music_url": "https://music.apple.com/tw/album/%E4%BE%86%E5%9D%90/1689536430?i=1689536687"
+    },
+    "R005:7": {
+      "spotify_track_id": "2FTbuYJ4j6j0qG16edc2kR",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%9C%80%E5%BE%8C%E4%B8%80%E5%80%8B/1689536430?i=1689536694"
+    },
+    "R005:8": {
+      "youtube_video_id": "ETmiY7ARkL4",
+      "spotify_track_id": "3htzmClhuImQzTdamdtGaW",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%B5%A6%E5%A5%B3%E5%85%92/1689536430?i=1689536714"
+    },
+    "R005:9": {
+      "spotify_track_id": "6TLBfakrenPHtWOIevY6zR",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%AE%B6%E5%92%8C%E8%90%AC%E4%BA%8B%E8%88%88/1689536430?i=1689536843"
+    },
+    "R005:10": {
+      "youtube_video_id": "0G3bmGOoajI",
+      "spotify_track_id": "7bv7M3dxcbrnDOhV11otMb",
+      "apple_music_url": "https://music.apple.com/tw/album/%E4%BA%BA%E7%94%9F%E5%B0%BE%E8%B7%AF/1689536430?i=1689536844"
+    },
+    "R006:1": {
+      "spotify_track_id": "3oP9IRAnKNGJIiliF52WeS",
+      "apple_music_url": "https://music.apple.com/tw/album/intro/572183014?i=572183024"
+    },
+    "R006:2": {
+      "spotify_track_id": "2N0Qy6nPJeLK2dglibEkTk",
+      "apple_music_url": "https://music.apple.com/tw/album/lets-go/572183014?i=572183025"
+    },
+    "R006:3": {
+      "spotify_track_id": "5KLdGIPS7OfPx0hig2fJKP",
+      "apple_music_url": "https://music.apple.com/tw/album/passaway/572183014?i=572183149"
+    },
+    "R006:4": {
+      "spotify_track_id": "331x1M7dmFnYiHCvVXXlIz",
+      "apple_music_url": "https://music.apple.com/tw/album/wake-up-my-friend/572183014?i=572183157"
+    },
+    "R006:5": {
+      "spotify_track_id": "6pfokwz9CBBgV0dyuHIK2T",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%96%B0%E6%AD%8C%E4%B8%80%E8%99%9F/572183014?i=572183160"
+    },
+    "R006:6": {
+      "spotify_track_id": "1cP5wurdyqO7uPS2OqUc7R",
+      "apple_music_url": "https://music.apple.com/tw/album/%E8%9E%BA%E6%97%8B/572183014?i=572183162"
+    },
+    "R006:7": {
+      "spotify_track_id": "01FPRMfjOSl4Nb9z6XnX8l",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%82%B2%E6%AD%8C/572183014?i=572183190"
+    },
+    "R006:8": {
+      "spotify_track_id": "4cFV8A2mduydXPuj2Oqvn7",
+      "apple_music_url": "https://music.apple.com/tw/album/%E4%BA%BA%E7%94%9F/572183014?i=572183193"
+    },
+    "R006:9": {
+      "spotify_track_id": "6gjWjqGRFuI3JN2tX36Jnr",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%96%B0%E6%AD%8C%E4%BA%8C%E8%99%9F/572183014?i=572183196"
+    },
+    "R006:10": {
+      "spotify_track_id": "4IAIkUua64O0NStW7K3enI",
+      "apple_music_url": "https://music.apple.com/tw/album/revolution/572183014?i=572183199"
+    },
+    "R006:11": {
+      "spotify_track_id": "1XAfiemKIhQYz0KDGfJm2g",
+      "apple_music_url": "https://music.apple.com/tw/album/%E9%BA%BB%E7%97%BA/572183014?i=572183205"
+    },
+    "R006:12": {
+      "spotify_track_id": "2Og4BDyBxkFQPIy2Pg7rZI",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%88%91%E5%80%91%E7%9A%84%E5%A2%AE%E8%90%BD/572183014?i=572183289"
+    },
+    "R006:13": {
+      "spotify_track_id": "0yIyxFtCTKGJ5HOB550aXS",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%8D%81%E4%B9%9D/572183014?i=572183293"
+    },
+    "R006:14": {
+      "spotify_track_id": "708M2KwjVYzWs3nBR05TQv",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%85%89%E6%98%8E%E7%9A%84%E8%B7%AF/572183014?i=572183300"
+    },
+    "R006:15": {
+      "spotify_track_id": "1ZL8QQoomZqz25Dwsg5I5d",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%88%91%E5%9C%A8%E5%93%AA%E8%A3%A1/572183014?i=572183422"
+    },
+    "R007:1": {
+      "spotify_track_id": "62g9LnM3dxNViwk8Nsq4HI",
+      "apple_music_url": "https://music.apple.com/tw/album/song-for-you/1547226960?i=1547226964"
+    },
+    "R007:2": {
+      "spotify_track_id": "5oXTLVRXKVxo6clZruWPX6",
+      "apple_music_url": "https://music.apple.com/tw/album/lets-go/1547226960?i=1547227418"
+    },
+    "R007:3": {
+      "spotify_track_id": "6R4WoSWBOBRVJMPsmoIWjJ",
+      "apple_music_url": "https://music.apple.com/tw/album/pass-away/1547226960?i=1547227420"
+    },
+    "R007:4": {
+      "spotify_track_id": "4gsqgCYtAwIdhF1tzTfMfg",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%83%A1%E5%A4%A2-9125/1547226960?i=1547227426"
+    },
+    "R007:5": {
+      "spotify_track_id": "7nZz4OEz3ciWS17A4h84Fd",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%97%A5%E5%AD%90/1547226960?i=1547227433"
+    },
+    "R007:6": {
+      "spotify_track_id": "3VP1QbDDCTFMi6lVXu1Rsn",
+      "apple_music_url": "https://music.apple.com/tw/album/%E8%88%8A%E7%85%A7%E7%89%87/1547226960?i=1547227442"
+    },
+    "R007:7": {
+      "spotify_track_id": "28aD4vWYbCtpafSPkb1nMx",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%A4%8F%E5%A4%A9%E7%B5%90%E6%9D%9F%E4%BB%A5%E5%89%8D/1547226960?i=1547227606"
+    },
+    "R007:8": {
+      "spotify_track_id": "2QSPHVyKUEL6YjtBMEdA76",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%8D%97%E5%9C%8B%E7%9A%84%E9%A2%A8/1547226960?i=1547227615"
+    },
+    "R007:9": {
+      "spotify_track_id": "6thPou5IIoV6JzugwZJzyZ",
+      "apple_music_url": "https://music.apple.com/tw/album/%E9%BB%83%E6%98%8F%E5%85%AC%E8%B7%AF/1547226960?i=1547227625"
+    },
+    "R007:10": {
+      "spotify_track_id": "73s09aH2HoOLM0e3mcmoLe",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%B5%B7%E4%B8%8A%E7%9A%84%E4%BA%BA/1547226960?i=1547227754"
+    },
+    "R007:11": {
+      "spotify_track_id": "5KPsY3b1af7O6v1vFeYx7d",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%99%9A%E5%AE%89%E5%8F%B0%E7%81%A3/1547226960?i=1547227760"
+    },
+    "R007:12": {
+      "spotify_track_id": "4uZrEi9OP8VW1LbBRl61fd",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%B3%B6%E5%B6%BC%E5%A4%A9%E5%85%89/1547226960?i=1547227767"
+    },
+    "R007:13": {
+      "spotify_track_id": "0Md90tOsqu2ahOLwiy9CNY",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%88%91%E5%9C%A8%E5%93%AA%E8%A3%A1/1547226960?i=1547227771"
+    },
+    "R007:14": {
+      "spotify_track_id": "5i5dGHZWUirz36KqhKczgH",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%AC%B2%E8%B5%B0%E7%84%A1%E8%B7%AF/1547226960?i=1547227774"
+    },
+    "R007:15": {
+      "spotify_track_id": "1kNEjTPRlvYGFtzWdpQqtv",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%86%82%E6%84%81%E6%88%80%E6%AD%8C/1547226960?i=1547228024"
+    },
+    "R007:16": {
+      "spotify_track_id": "2HJfGwmQTdJDKDGzGG36jy",
+      "apple_music_url": "https://music.apple.com/tw/album/%E9%A0%82%E6%A8%93%E5%A4%A9%E5%85%89/1547226960?i=1547228030"
+    },
+    "R007:17": {
+      "spotify_track_id": "5t0jccObeJfWYHWD8et6Lv",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%8D%81%E4%B9%9D/1547226960?i=1547228032"
+    },
+    "R007:18": {
+      "spotify_track_id": "0rfiRbiRKUdKuqfFlRdCgf",
+      "apple_music_url": "https://music.apple.com/tw/album/%E4%BA%BA%E7%94%9F/1547226960?i=1547228036"
+    },
+    "R007:19": {
+      "spotify_track_id": "6Zupslm5lr98arlNMWxlF8",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%AB%99%E5%9C%A8%E9%80%99%E8%A3%A1/1547226960?i=1547228040"
+    },
+    "R007:20": {
+      "youtube_video_id": "TAgVVc5hAiE",
+      "spotify_track_id": "2DZLyqxPBCziw1YJOWPCjQ",
+      "apple_music_url": "https://music.apple.com/tw/album/%E9%95%B7%E9%80%94%E5%A4%9C%E8%BB%8A/1547226960?i=1547228242"
+    },
+    "R007:21": {
+      "youtube_video_id": "QMYN8ch1WGc",
+      "spotify_track_id": "7vyByJjJgII5DX0QDh0XWm",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%B9%BC%E7%BA%8C%E5%90%91%E5%89%8D%E8%A1%8C/1547226960?i=1547228248"
+    },
+    "R008:13": {
+      "youtube_video_id": "TAgVVc5hAiE"
+    },
+    "R008:14": {
+      "youtube_video_id": "Jl_NzFPVlJk"
+    },
+    "R008:15": {
+      "youtube_video_id": "dWMuA-lyF2A"
+    },
+    "R008:16": {
+      "youtube_video_id": "ue3upJpXOy8"
+    },
+    "R008:18": {
+      "youtube_video_id": "0G3bmGOoajI"
+    },
+    "R009:1": {
+      "spotify_track_id": "1N1DVCD9ei7eOFXYkH6OXf",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%96%B0%E7%AF%87%E7%AB%A0-fire-next-live/1566841400?i=1566841403"
+    },
+    "R009:2": {
+      "spotify_track_id": "2Jpws3UTQATNxb39LZ8BAG",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%AB%99%E5%9C%A8%E9%80%99%E8%A3%A1-fire-next-live/1566841400?i=1566841409"
+    },
+    "R009:3": {
+      "spotify_track_id": "4YPCC2oEIzLyIlefjkngpg",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%94%9F%E6%B4%BB%E9%9D%A9%E5%91%BD-fire-next-live/1566841400?i=1566841414"
+    },
+    "R009:4": {
+      "spotify_track_id": "4hqkCDfTDgd9wlbd0FGMTx",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%B0%91%E5%B9%B4%E5%AE%B6-fire-next-live/1566841400?i=1566841598"
+    },
+    "R009:5": {
+      "spotify_track_id": "7zU6ON4OXXwEIURxUzvcjH",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%AC%B2%E8%B5%B0%E7%84%A1%E8%B7%AF-fire-next-live/1566841400?i=1566841601"
+    },
+    "R009:6": {
+      "spotify_track_id": "0AMyjk5qMb4L3WjLB6rP7Z",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%86%82%E6%84%81%E6%88%80%E6%AD%8C-fire-next-live/1566841400?i=1566841604"
+    },
+    "R009:7": {
+      "spotify_track_id": "6iDOHJoQEmYmcwR5wGOVZB",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%8D%97%E5%9C%8B%E7%9A%84%E9%A2%A8-fire-next-live/1566841400?i=1566841610"
+    },
+    "R009:8": {
+      "spotify_track_id": "199PpMqHknfWGOHRyiya3u",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%9F%BA%E9%9A%86%E8%B7%AF-fire-next-live/1566841400?i=1566841615"
+    },
+    "R009:9": {
+      "spotify_track_id": "595KSizlulD4jDnihJg2E0",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%97%A5%E5%AD%90-fire-next-live/1566841400?i=1566841620"
+    },
+    "R009:10": {
+      "spotify_track_id": "5BQLt0inES2OZrWCCFTZrG",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%A4%A9%E9%B3%A5-fire-next-live/1566841400?i=1566842145"
+    },
+    "R009:11": {
+      "spotify_track_id": "1lL8cX0juivHZFH5Hg6Rqt",
+      "apple_music_url": "https://music.apple.com/tw/album/%E8%88%8A%E7%85%A7%E7%89%87-fire-next-live/1566841400?i=1566842150"
+    },
+    "R009:12": {
+      "spotify_track_id": "2vZlti6YJ0uW3vZGvYkI4U",
+      "apple_music_url": "https://music.apple.com/tw/album/%E9%BB%83%E6%98%8F%E5%85%AC%E8%B7%AF-fire-next-live/1566841400?i=1566842154"
+    },
+    "R009:13": {
+      "spotify_track_id": "1KMkDuH5YfPgvZ0HAhpTkN",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%B5%B7%E5%B3%B6%E5%86%92%E9%9A%AA%E7%8E%8B-fire-next-live/1566841400?i=1566842306"
+    },
+    "R009:14": {
+      "spotify_track_id": "1HxPkIlqcJPWogn8F1SrFH",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%8F%B011-fire-next-live/1566841400?i=1566842315"
+    },
+    "R009:15": {
+      "spotify_track_id": "52gOLY7a62epJ7db0qxXfb",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%88%91%E5%9C%A8%E5%93%AA%E8%A3%A1-fire-next-live/1566841400?i=1566842411"
+    },
+    "R009:16": {
+      "spotify_track_id": "2E0Xa2bc7B4YnbnrlASvKc",
+      "apple_music_url": "https://music.apple.com/tw/album/%E8%9E%BA%E6%97%8B-fire-next-live/1566841400?i=1566842417"
+    },
+    "R009:17": {
+      "spotify_track_id": "4idk2Vd7v9sGg0N525evm6",
+      "apple_music_url": "https://music.apple.com/tw/album/lets-go-fire-next-live/1566841400?i=1566842421"
+    },
+    "R009:18": {
+      "spotify_track_id": "0SCvbD6kk5YGO6LHAZ2Ril",
+      "apple_music_url": "https://music.apple.com/tw/album/pass-away-fire-next-live/1566841400?i=1566842428"
+    },
+    "R009:19": {
+      "spotify_track_id": "4dzEAz2FhIcgDMEpDKqM3G",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%8D%81%E4%B9%9D-fire-next-live/1566841400?i=1566842435"
+    },
+    "R009:20": {
+      "spotify_track_id": "5XlBwMv6FggmLoJmL3SiKl",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%84%A1%E5%90%8D%E8%8B%B1%E9%9B%84-fire-next-live/1566841400?i=1566842743"
+    },
+    "R009:21": {
+      "spotify_track_id": "7I8aM4zDlmwGcfWy6crFLa",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%99%BE%E5%B9%B4%E8%BF%BD%E6%B1%82-fire-next-live/1566841400?i=1566842756"
+    },
+    "R009:22": {
+      "spotify_track_id": "4jGD2xQnEsXc7yZcCZ7XkW",
+      "apple_music_url": "https://music.apple.com/tw/album/%E9%9B%99%E5%9F%8E%E8%A8%98-fire-next-live/1566841400?i=1566842764"
+    },
+    "R009:23": {
+      "spotify_track_id": "4o4OMlM5bIN43jzUdVawas",
+      "apple_music_url": "https://music.apple.com/tw/album/%E4%B8%80%E4%B9%9D%E5%9B%9B%E4%BA%94-fire-next-live/1566841400?i=1566842834"
+    },
+    "R009:24": {
+      "spotify_track_id": "3SuOVZIRegLb2clNGbNhut",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%B3%B6%E5%B6%BC%E5%A4%A9%E5%85%89-fire-next-live/1566841400?i=1566842841"
+    },
+    "R009:25": {
+      "spotify_track_id": "1fjbopB4cpd4uHLllMNq0P",
+      "apple_music_url": "https://music.apple.com/tw/album/the-light-fire-next-live-feat-%E5%BE%8C%E8%97%A4%E6%AD%A3%E6%96%87/1566841400?i=1566842848"
+    },
+    "R009:26": {
+      "spotify_track_id": "7zVibMxwEw1pkaCd0cZAzB",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%8D%81%E4%BA%8C%E6%9C%88%E7%9A%84%E5%A6%B3-fire-next-live/1566841400?i=1566843066"
+    },
+    "R009:27": {
+      "spotify_track_id": "2IJdYEPQr3BaCA4vCS76CN",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%99%9A%E5%AE%89%E5%8F%B0%E7%81%A3-fire-next-live/1566841400?i=1566843073"
+    },
+    "R009:28": {
+      "spotify_track_id": "443gz286qqia1E9rHRUkaz",
+      "apple_music_url": "https://music.apple.com/tw/album/%E9%95%B7%E9%80%94%E5%A4%9C%E8%BB%8A-fire-next-live/1566841400?i=1566843077"
+    },
+    "R009:29": {
+      "spotify_track_id": "4LmpG9YJa29OiYLqb7cfce",
+      "apple_music_url": "https://music.apple.com/tw/album/%E5%90%8C%E5%AD%B8%E6%9C%83-fire-next-live/1566841400?i=1566843080"
+    },
+    "R009:30": {
+      "spotify_track_id": "5NfCB7NfQSmERt86V7YUI0",
+      "apple_music_url": "https://music.apple.com/tw/album/%E4%BA%BA%E7%94%9F-fire-next-live/1566841400?i=1566843084"
+    },
+    "R009:31": {
+      "spotify_track_id": "6dJGm4VcVc0Fvo4Ts67eQ2",
+      "apple_music_url": "https://music.apple.com/tw/album/%E6%B5%B7%E4%B8%8A%E7%9A%84%E4%BA%BA-fire-next-live/1566841400?i=1566843091"
+    },
+    "R009:32": {
+      "spotify_track_id": "7ekDzLZ6utvg6p3QJgNAr4",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%9F%B3%E5%9E%A3%E5%A5%BD%E6%9C%8B%E5%8F%8B-fire-next-live/1566841400?i=1566843306"
+    },
+    "R009:33": {
+      "spotify_track_id": "2B6w8V4RlR8o3g2SjQzeQ3",
+      "apple_music_url": "https://music.apple.com/tw/album/%E7%B9%BC%E7%BA%8C%E5%90%91%E5%89%8D%E8%A1%8C-fire-next-live/1566841400?i=1566843316"
+    }
+  }
+};
+  </script>
+  <script>
+(function () {
+  "use strict";
+
+  const PACK = window.WALL_DATA || { albums: [] };
+  const LINKS = window.WALL_LINKS || { albums: {}, tracks: {} };
+  const ALBUMS = PACK.albums || [];
+  const IS_FILE = location.protocol === "file:";
+
+  const ARTIST = (PACK.artist && PACK.artist.name) || "";
+  const CAT_COLOR = {
+    "錄音室專輯": "var(--cat-studio)",
+    "錄音室專輯（國語）": "var(--cat-studio)",
+    "錄音室專輯(國語)": "var(--cat-studio)",
+    "國語專輯": "var(--cat-studio)",
+    "台語專輯": "var(--cat-overseas)",
+    "錄音室專輯（台語）": "var(--cat-overseas)",
+    "錄音室專輯(台語)": "var(--cat-overseas)",
+    "台語錄音室專輯": "var(--cat-overseas)",
+    "粵語專輯": "var(--cat-overseas)",
+    "錄音室專輯（粵語）": "var(--cat-overseas)",
+    "錄音室專輯(粵語)": "var(--cat-overseas)",
+    "英語專輯": "var(--cat-hybrid)",
+    "錄音室專輯（英語）": "var(--cat-hybrid)",
+    "錄音室專輯(英語)": "var(--cat-hybrid)",
+    "英語錄音室專輯": "var(--cat-hybrid)",
+    "海外版本": "var(--cat-overseas)",
+    "單曲／EP": "var(--cat-hybrid)",
+    "精選輯": "var(--cat-best)",
+    "現場專輯": "var(--cat-live)",
+    "現場／錄音室混合專輯": "var(--cat-hybrid)",
+  };
+
+  const ICON = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 20,12 8,19" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="18,5 8,12 18,19" fill="currentColor"/><rect x="6" y="5" width="2" height="14" fill="currentColor"/></svg>',
+    next: '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,5 16,12 6,19" fill="currentColor"/><rect x="16" y="5" width="2" height="14" fill="currentColor"/></svg>',
+    queue: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="2" fill="currentColor"/><rect x="4" y="11" width="16" height="2" fill="currentColor"/><rect x="4" y="16" width="11" height="2" fill="currentColor"/></svg>',
+  };
+
+  const wall = document.getElementById("wall");
+  const empty = document.getElementById("empty");
+  const pills = document.getElementById("pills");
+  const qInput = document.getElementById("q");
+  const sortSel = document.getElementById("sort");
+  const btnPlayable = document.getElementById("btn-playable");
+  const countAlbums = document.getElementById("count-albums");
+  const countTracks = document.getElementById("count-tracks");
+  const shown = document.getElementById("count-shown");
+  const drawer = document.getElementById("drawer");
+  const backdrop = document.getElementById("backdrop");
+  const drawerBody = document.getElementById("drawer-body");
+  const closeBtn = document.getElementById("close-drawer");
+  const playerBar = document.getElementById("player-bar");
+  const playerStage = document.getElementById("player-stage");
+  const ytHost = document.getElementById("yt-host");
+  const spHost = document.getElementById("sp-host");
+  const ytFallback = document.getElementById("yt-fallback");
+  const playerTitle = document.getElementById("player-title");
+  const playerAlbum = document.getElementById("player-album");
+  const playerHint = document.getElementById("player-hint");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnPlay = document.getElementById("btn-play");
+  const btnNext = document.getElementById("btn-next");
+  const btnQueue = document.getElementById("btn-queue");
+  const queuePanel = document.getElementById("queue-panel");
+  const queueList = document.getElementById("queue-list");
+  const queueCount = document.getElementById("queue-count");
+  const btnResume = document.getElementById("btn-resume");
+  const btnInstall = document.getElementById("btn-install");
+  const installHelp = document.getElementById("install-help");
+  const installCopy = document.getElementById("install-copy");
+  const btnInstallAction = document.getElementById("btn-install-action");
+
+  let category = "全部";
+  let playableOnly = false;
+  let currentId = null;
+  let currentTrackKey = null;
+
+  const playback = {
+    queue: [],
+    index: -1,
+    isPlaying: false,
+    source: "",
+    yt: null,
+    sp: null,
+    gen: 0,
+    ytGen: 0,
+    spGen: 0,
+    queueOpen: false,
+    spWasPlaying: false,
+    spAdvanceArmed: false,
+    needsResume: false,
+    autoplayTimer: 0,
+    installOpen: false,
+  };
+
+  let deferredInstallPrompt = null;
+
+  let ytApiPromise = null;
+  let spApiPromise = null;
+
+  const esc = (s) => String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+  function yearOf(a) {
+    return (a.date || "").slice(0, 4) || "—";
+  }
+
+  function formatDate(a) {
+    const d = a.date || "";
+    if (!d) return "發行日期未詳";
+    const parts = d.split("-");
+    if (parts.length === 2 || a.date_precision === "月") {
+      return `${+parts[0]}年${+parts[1]}月`;
+    }
+    if (parts.length >= 3) {
+      return `${+parts[0]}年${+parts[1]}月${+parts[2]}日`;
+    }
+    return d;
+  }
+
+  function placeholder(a, className) {
+    const color = CAT_COLOR[a.category] || "var(--cyan)";
+    return `<div class="${className || "ph"}" style="--accent:${color}">
+      <span class="ph-cat">${esc(a.category)}</span>
+      <span class="ph-title">${esc(a.title)}</span>
+      <span class="ph-year">${esc(yearOf(a))}</span>
+    </div>`;
+  }
+
+  function coverHTML(a, className) {
+    if (a.cover_url) {
+      return `<img class="${className || "cover"}" src="${esc(a.cover_url)}" alt="${esc(a.title)} 封面" loading="lazy" referrerpolicy="no-referrer" data-fallback="1">`;
+    }
+    return placeholder(a, className || "ph");
+  }
+
+  function norm(s) {
+    return String(s || "").toLowerCase().replace(/\s+/g, "");
+  }
+
+  function albumMatches(a, q) {
+    if (!q) return true;
+    const n = norm(q);
+    const fields = [a.title, a.title_en, a.version, a.id, a.category];
+    if (fields.some((x) => norm(x).includes(n))) return true;
+    return (a.tracks || []).some((t) => norm(t.title).includes(n) || norm(t.version_note).includes(n));
+  }
+
+  function albumHasPlayable(a) {
+    return (a.tracks || []).some(isPlayable);
+  }
+
+  function visibleAlbums() {
+    let list = ALBUMS.filter((a) => category === "全部" || a.category === category);
+    if (playableOnly) list = list.filter(albumHasPlayable);
+    const q = qInput.value.trim();
+    list = list.filter((a) => albumMatches(a, q));
+    const sort = sortSel.value;
+    list = list.slice().sort((a, b) => {
+      if (sort === "old") return (a.date || "").localeCompare(b.date || "") || a.id.localeCompare(b.id);
+      if (sort === "name") return a.title.localeCompare(b.title, "zh-Hant") || a.id.localeCompare(b.id);
+      return (b.date || "").localeCompare(a.date || "") || a.id.localeCompare(b.id);
+    });
+    return list;
+  }
+
+  function renderPlayableBtn() {
+    if (!btnPlayable) return;
+    btnPlayable.classList.toggle("is-on", playableOnly);
+    btnPlayable.setAttribute("aria-pressed", playableOnly ? "true" : "false");
+  }
+
+  function renderPills() {
+    const cats = ["全部", ...((PACK.allowed_categories) || Object.keys(CAT_COLOR))];
+    const counts = { "全部": ALBUMS.length };
+    ALBUMS.forEach((a) => { counts[a.category] = (counts[a.category] || 0) + 1; });
+    pills.innerHTML = cats.map((c) => {
+      const color = CAT_COLOR[c] || "var(--cyan)";
+      const on = c === category ? "is-on" : "";
+      return `<button type="button" class="pill ${on}" data-cat="${esc(c)}" style="--pill:${color}">${esc(c)} <span class="n">${counts[c] || 0}</span></button>`;
+    }).join("");
+  }
+
+  function renderWall() {
+    const list = visibleAlbums();
+    shown.textContent = String(list.length);
+    empty.hidden = list.length > 0;
+    wall.innerHTML = list.map((a, i) => {
+      const color = CAT_COLOR[a.category] || "var(--cyan)";
+      const ver = a.version ? ` · ${esc(a.version)}` : "";
+      const noSrc = a.no_official_source ? `<p class="no-src">暫無官方來源</p>` : "";
+      return `<button type="button" class="card" style="--accent:${color};--i:${i}" data-id="${esc(a.id)}" aria-label="開啟專輯 ${esc(a.title)}">
+        ${coverHTML(a)}
+        <div class="meta">
+          <h2>${esc(a.title)}</h2>
+          <p>${esc(yearOf(a))} · ${esc(a.category)}${ver}</p>
+          ${noSrc}
+        </div>
+      </button>`;
+    }).join("");
+  }
+
+  function groupTracks(tracks) {
+    const groups = [];
+    const map = new Map();
+    (tracks || []).forEach((t) => {
+      let label = "";
+      if (t.disc) label = `Disc ${t.disc}`;
+      if (t.section) label = label ? `${label} · ${t.section}` : t.section;
+      if (!map.has(label)) {
+        const g = { label, tracks: [] };
+        map.set(label, g);
+        groups.push(g);
+      }
+      map.get(label).tracks.push(t);
+    });
+    return groups;
+  }
+
+  function extractYouTubeId(v) {
+    if (!v) return "";
+    const s = String(v).trim();
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+    const m = s.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|v=)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : "";
+  }
+
+  function extractSpotify(v, kind) {
+    if (!v) return "";
+    const s = String(v).trim();
+    const m = s.match(new RegExp("(?:spotify\\.com/(?:embed/)?)?" + kind + "/([A-Za-z0-9]+)"));
+    if (m) return m[1];
+    if (/^[A-Za-z0-9]{22}$/.test(s)) return s;
+    return /^[A-Za-z0-9]+$/.test(s) ? s : "";
+  }
+
+  function asLinkObj(v) {
+    return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
+  }
+
+  function albumLinks(id) {
+    return asLinkObj(LINKS.albums && LINKS.albums[id]);
+  }
+
+  function trackLinks(key) {
+    return asLinkObj(LINKS.tracks && LINKS.tracks[key]);
+  }
+
+  function pick(obj, ...keys) {
+    for (const k of keys) {
+      const v = obj && obj[k];
+      if (v != null && String(v).trim()) return String(v).trim();
+    }
+    return "";
+  }
+
+  function publicNotes(text) {
+    if (!text) return "";
+    let s = String(text);
+    s = s.replace(/；?\s*title_en\s*[：:][^；;]*/g, "");
+    s = s.replace(/；?\s*cover(?:_url|_source)?\s*[：:][^；;]*/gi, "");
+    s = s.replace(/；?\s*tracks\.csv已[^；;]*/g, "");
+    s = s.replace(/；?\s*(?:查無官方英文標題|不自行翻譯|描述性譯名[^；;]*)/g, "");
+    s = s.replace(/；?\s*[^；;]*無官方英譯[^；;]*/g, "");
+    s = s.replace(/；?\s*中文維基條目另作[^；;]*/g, "");
+    s = s.replace(/；?\s*[^；;]*英文字樣[^；;]*/g, "");
+    s = s.replace(/；?\s*中文標題本身含[^；;]*/g, "");
+    s = s.replace(/[；;]{2,}/g, "；");
+    return s.replace(/^[；;\s]+|[；;\s]+$/g, "");
+  }
+
+  function resolveTrackMedia(track) {
+    const tL = track ? trackLinks(track.key) : {};
+    const youtubeId = extractYouTubeId(pick(tL, "youtube_video_id", "youtube_id"));
+    const spotifyId = extractSpotify(pick(tL, "spotify_track_id", "spotify_id"), "track");
+    const apple = pick(tL, "apple_music_url");
+    const kkbox = pick(tL, "kkbox_url");
+    let type = "external";
+    if (youtubeId) type = "youtube";
+    else if (spotifyId) type = "spotify";
+    return { youtubeId, spotifyId, apple, kkbox, type };
+  }
+
+  function hasOfficialMv(track) {
+    return resolveTrackMedia(track).type === "youtube";
+  }
+
+  function isPlayable(track) {
+    const m = resolveTrackMedia(track);
+    return Boolean(m.youtubeId || m.spotifyId);
+  }
+
+  function lyricsOfficialUrl(track) {
+    if (!track) return "";
+    const media = resolveTrackMedia(track);
+    if (media.spotifyId) return `https://open.spotify.com/track/${encodeURIComponent(media.spotifyId)}`;
+    if (media.apple && /^https:\/\/music\.apple\.com\//i.test(media.apple)) return media.apple;
+    return "";
+  }
+
+  function lyricsButtonHTML(track) {
+    const url = lyricsOfficialUrl(track);
+    if (!url) return "";
+    return `<a class="lyrics-btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="在官方平台查看同步歌詞" aria-label="在官方平台查看同步歌詞" data-lyrics="1">看歌詞</a>`;
+  }
+
+  function trackLabel(track) {
+    return `${track.title}${track.version_note ? "（" + track.version_note + "）" : ""}`;
+  }
+
+  function searchButtons(term, labelPrefix) {
+    const q = `${ARTIST} ${term}`.trim();
+    const ytQ = `${q} 官方`;
+    const items = [
+      ["YouTube", `https://www.youtube.com/results?search_query=${encodeURIComponent(ytQ)}`],
+      ["Spotify", `https://open.spotify.com/search/${encodeURIComponent(q)}`],
+      ["Apple Music", `https://music.apple.com/tw/search?term=${encodeURIComponent(q)}`],
+      ["KKBOX", `https://www.kkbox.com/tw/tc/search?q=${encodeURIComponent(q)}`],
+    ];
+    return `<p class="hint">${esc(labelPrefix || "搜尋官方平台")}</p>
+      <div class="btns">${items.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">搜尋 ${n}</a>`).join("")}</div>`;
+  }
+
+  function youtubeWatchCard(videoId, listId) {
+    const href = videoId
+      ? `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`
+      : `https://www.youtube.com/playlist?list=${encodeURIComponent(listId)}`;
+    const label = videoId ? "於新分頁開啟官方影片" : "於新分頁開啟官方播放清單";
+    const thumb = videoId
+      ? `<span class="watch-thumb">
+          <img src="https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" data-yt-thumb="1">
+          <span class="watch-thumb-fallback" hidden>官方 MV</span>
+          <span class="watch-play" aria-hidden="true">${ICON.play}</span>
+        </span>`
+      : `<span class="watch-thumb is-fallback"><span class="watch-thumb-fallback">官方 MV</span><span class="watch-play" aria-hidden="true">${ICON.play}</span></span>`;
+    return `<a class="watch-card" href="${href}" target="_blank" rel="noopener noreferrer">
+      ${thumb}
+      <span class="watch-copy">
+        <strong>在 YouTube 觀看官方 MV</strong>
+        <span>${label}</span>
+      </span>
+    </a>`;
+  }
+
+  function jumpLinksHTML(album, track) {
+    const aL = albumLinks(album.id);
+    const tL = track ? trackLinks(track.key) : {};
+    const media = track ? resolveTrackMedia(track) : { youtubeId: "", spotifyId: "", apple: "", kkbox: "" };
+    const yt = media.youtubeId || (!track ? extractYouTubeId(pick(aL, "youtube_video_id", "youtube_id")) : "");
+    const ytList = !yt ? (pick(tL, "youtube_playlist_id") || (!track ? pick(aL, "youtube_playlist_id") : "")) : "";
+    const spTrack = media.spotifyId;
+    const spAlbum = extractSpotify(pick(aL, "spotify_album_id", "spotify_id"), "album");
+    const apple = media.apple || pick(aL, "apple_music_url");
+    const kkbox = media.kkbox || pick(aL, "kkbox_url");
+
+    const jumps = [];
+    if (yt) jumps.push(`<a class="primary" href="https://www.youtube.com/watch?v=${encodeURIComponent(yt)}" target="_blank" rel="noopener noreferrer">在 YouTube 開啟</a>`);
+    else if (ytList) jumps.push(`<a class="primary" href="https://www.youtube.com/playlist?list=${encodeURIComponent(ytList)}" target="_blank" rel="noopener noreferrer">在 YouTube 開啟</a>`);
+    if (spTrack) jumps.push(`<a class="primary" href="https://open.spotify.com/track/${encodeURIComponent(spTrack)}" target="_blank" rel="noopener noreferrer">在 Spotify 開啟</a>`);
+    else if (spAlbum) jumps.push(`<a class="primary" href="https://open.spotify.com/album/${encodeURIComponent(spAlbum)}" target="_blank" rel="noopener noreferrer">在 Spotify 開啟</a>`);
+    if (apple) jumps.push(`<a href="${esc(apple)}" target="_blank" rel="noopener noreferrer">在 Apple Music 開啟</a>`);
+    if (kkbox) jumps.push(`<a href="${esc(kkbox)}" target="_blank" rel="noopener noreferrer">在 KKBOX 開啟</a>`);
+
+    const hasOfficialPlay = Boolean(yt || ytList || spTrack || spAlbum || apple || kkbox);
+    const term = track ? track.title : album.title;
+    const search = hasOfficialPlay
+      ? `<div class="btns">${jumps.join("")}</div>
+         ${searchButtons(term, "或搜尋官方平台")}`
+      : `<div class="btns">${jumps.join("")}</div>
+         ${searchButtons(term, "尚無已核對的官方嵌入連結，請搜尋官方平台")}`;
+    return search;
+  }
+
+  function playerHTML(album, track) {
+    const now = track ? trackLabel(track) : album.title;
+    const media = track ? resolveTrackMedia(track) : { type: "", youtubeId: "" };
+    const mvBadge = media.youtubeId ? `<span class="mv-tag">官方 MV</span>` : "";
+    const playing = currentPlayingItem();
+    const nowBadge = (playing && track && playing.key === track.key) ? `<span class="now-tag">播放中</span>` : "";
+    const fileNote = (IS_FILE && media.youtubeId)
+      ? `<p class="hint">目前以檔案方式開啟，YouTube 無法在頁面內嵌入。請使用下方啟動檔以本機伺服器開啟，即可在播放列觀看官方 MV；也可先點縮圖於新分頁開啟。</p>`
+      : "";
+    const inPageNote = track && media.type !== "external"
+      ? `<p class="hint">此曲會在下方播放列播放，不必另開分頁。</p>`
+      : "";
+    return `<section class="player" aria-live="polite">
+      <h3>播放 ${mvBadge}${nowBadge}</h3>
+      <p class="now">${esc(now)}</p>
+      ${fileNote || inPageNote}
+      ${jumpLinksHTML(album, track)}
+    </section>`;
+  }
+
+  function playAlbumButton(album) {
+    const n = playableItemsFromAlbum(album).length;
+    const disabled = n ? "" : " disabled";
+    const label = n ? `播放整張專輯（${n} 首可播放）` : "此專輯沒有可在頁面內播放的曲目";
+    return `<button type="button" class="btn-play-album" data-play-album="${esc(album.id)}"${disabled} aria-label="${esc(label)}">${ICON.play}<span>播放整張專輯</span></button>`;
+  }
+
+  function renderDrawer(album) {
+    const color = CAT_COLOR[album.category] || "var(--cyan)";
+    const chips = [
+      `<span class="chip accent" style="--accent:${color}">${esc(album.category)}</span>`,
+      `<span class="chip">${esc(formatDate(album))}</span>`,
+    ];
+    if (album.version) chips.push(`<span class="chip">${esc(album.version)}</span>`);
+    chips.push(`<span class="chip">${(album.tracks || []).length} 首</span>`);
+    if (album.no_official_source) chips.push(`<span class="chip">暫無官方來源</span>`);
+
+    const notesText = publicNotes(album.notes);
+    const notes = notesText ? `<p class="notes">${esc(notesText)}</p>` : "";
+    const src = album.source_url
+      ? `<p class="source">資料來源：<a href="${esc(album.source_url)}" target="_blank" rel="noopener noreferrer">${esc(album.source_url)}</a></p>`
+      : "";
+    const enTitle = (album.title_en || "").trim();
+    const en = enTitle ? `<p class="en">${esc(enTitle)}</p>` : "";
+    const playing = currentPlayingItem();
+
+    const groups = groupTracks(album.tracks);
+    const list = groups.map((g) => {
+      const hd = g.label ? `<h3>${esc(g.label)}</h3>` : "";
+      const rows = g.tracks.map((t) => {
+        const media = resolveTrackMedia(t);
+        const on = t.key === currentTrackKey || (playing && playing.key === t.key) ? "is-on" : "";
+        const playingCls = (playing && playing.key === t.key) ? " is-playing" : "";
+        const sub = [t.version_note, t.performers && t.performers !== ARTIST ? t.performers : ""]
+          .filter(Boolean).join(" · ");
+        const no = t.no || "–";
+        const mv = media.type === "youtube";
+        const external = media.type === "external";
+        const tags = [
+          mv ? `<span class="mv-tag">官方 MV</span>` : "",
+          external ? `<span class="ext-tag">僅外部連結</span>` : "",
+          (playing && playing.key === t.key) ? `<span class="now-tag">播放中</span>` : "",
+        ].join("");
+        const go = mv ? "官方 MV" : external ? "僅外部連結" : "播放";
+        const lyrics = lyricsButtonHTML(t);
+        return `<div class="track-row">
+          <button type="button" class="track ${on}${playingCls}${mv ? " has-mv" : ""}${external ? " is-external" : ""}" data-key="${esc(t.key)}">
+          <span class="no">${esc(no)}</span>
+          <span class="tt">${esc(t.title)}${sub ? `<span class="sub">${esc(sub)}</span>` : ""}${tags}</span>
+          <span class="go">${go}</span>
+        </button>${lyrics}
+        </div>`;
+      }).join("");
+      return `<div class="track-block">${hd}${rows}</div>`;
+    }).join("");
+
+    const track = (album.tracks || []).find((t) => t.key === currentTrackKey) || null;
+    drawerBody.innerHTML = `
+      <div class="album-top">
+        <div class="hero-cover" style="--accent:${color}">${coverHTML(album)}</div>
+        <div class="album-top-info">
+          <h2>${esc(album.title)}</h2>
+          ${en}
+          <div class="chips">${chips.join("")}</div>
+          ${playAlbumButton(album)}
+          ${src}
+        </div>
+      </div>
+      ${playerHTML(album, track)}
+      ${notes}
+      ${list}
+    `;
+  }
+
+  function refreshOpenDrawer() {
+    if (!currentId) return;
+    const album = ALBUMS.find((a) => a.id === currentId);
+    if (!album) return;
+    const y = drawerBody.scrollTop;
+    renderDrawer(album);
+    drawerBody.scrollTop = y;
+  }
+
+  function openAlbum(id, trackKey) {
+    const album = ALBUMS.find((a) => a.id === id);
+    if (!album) return;
+    currentId = id;
+    currentTrackKey = trackKey || currentTrackKey;
+    if (currentTrackKey && !(album.tracks || []).some((t) => t.key === currentTrackKey)) {
+      currentTrackKey = null;
+    }
+    renderDrawer(album);
+    drawer.classList.add("is-on");
+    backdrop.classList.add("is-on");
+    document.body.classList.add("is-locked");
+    drawer.setAttribute("aria-hidden", "false");
+    const hash = currentTrackKey ? `#${id}/${currentTrackKey}` : `#${id}`;
+    if (location.hash !== hash) history.replaceState(null, "", hash);
+    closeBtn.focus();
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove("is-on");
+    backdrop.classList.remove("is-on");
+    document.body.classList.remove("is-locked");
+    drawer.setAttribute("aria-hidden", "true");
+    currentId = null;
+    currentTrackKey = null;
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  function currentPlayingItem() {
+    if (playback.index < 0 || !playback.queue[playback.index]) return null;
+    return playback.queue[playback.index];
+  }
+
+  function playableItemsFromAlbum(album) {
+    return (album.tracks || []).filter(isPlayable).map((t) => queueItemFrom(album, t));
+  }
+
+  function queueItemFrom(album, track) {
+    const media = resolveTrackMedia(track);
+    return {
+      key: track.key,
+      title: trackLabel(track),
+      shortTitle: track.title,
+      albumId: album.id,
+      albumTitle: album.title,
+      cover: album.cover_url || "",
+      youtubeId: media.youtubeId,
+      spotifyId: media.spotifyId,
+    };
+  }
+
+  function fileHint(item) {
+    if (!IS_FILE) return "";
+    if (item && item.youtubeId) {
+      return "目前以檔案方式開啟，YouTube 無法在頁面內嵌入。請雙擊 start.command（Mac）、start.bat（Windows）或執行 start.sh（Linux），以本機伺服器開啟後即可在播放列觀看官方 MV。";
+    }
+    return "若要在頁面內播放官方 MV，請使用 start.command、start.bat 或 start.sh 啟動本機伺服器。Spotify 可在此直接播放。";
+  }
+
+  function isStandalone() {
+    return window.matchMedia("(display-mode: standalone)").matches
+      || window.matchMedia("(display-mode: window-controls-overlay)").matches
+      || Boolean(navigator.standalone);
+  }
+
+  function isIOSDevice() {
+    const ua = navigator.userAgent || "";
+    return /iPad|iPhone|iPod/.test(ua)
+      || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+
+  function canUsePWA() {
+    return location.protocol === "http:" || location.protocol === "https:";
+  }
+
+  function installCopyText() {
+    if (isIOSDevice()) {
+      return "在 iPhone 或 iPad，請用 Safari 開啟本頁，點底部中間的分享按鈕（方框加向上箭頭），再選「加入主畫面」。加入後可從主畫面全螢幕開啟，使用方式與 App 相同。";
+    }
+    if (deferredInstallPrompt) {
+      return "可以把這個網頁安裝到主畫面，全螢幕開啟，使用方式與 App 相同。請按下方的「安裝應用程式」。";
+    }
+    return "在 Android，請用 Chrome 開啟本頁，點右上角「⋮」選單，再選「安裝應用程式」或「加入主畫面」。安裝後可從主畫面全螢幕開啟。";
+  }
+
+  function syncInstallUI() {
+    if (!btnInstall) return;
+    const show = canUsePWA() && !isStandalone();
+    btnInstall.hidden = !show;
+    if (!show) {
+      playback.installOpen = false;
+      if (installHelp) installHelp.hidden = true;
+      if (btnInstallAction) btnInstallAction.hidden = true;
+      return;
+    }
+    btnInstall.classList.toggle("is-on", playback.installOpen);
+    btnInstall.setAttribute("aria-expanded", playback.installOpen ? "true" : "false");
+    if (installHelp) {
+      installHelp.hidden = !playback.installOpen;
+      if (playback.installOpen && installCopy) installCopy.textContent = installCopyText();
+    }
+    if (btnInstallAction) {
+      const canPrompt = playback.installOpen && Boolean(deferredInstallPrompt) && !isIOSDevice();
+      btnInstallAction.hidden = !canPrompt;
+    }
+  }
+
+  async function promptInstall() {
+    if (!deferredInstallPrompt) return;
+    const saved = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    try {
+      saved.prompt();
+      if (saved.userChoice) await saved.userChoice;
+    } catch (err) { /* 使用者取消或瀏覽器拒絕即可忽略 */ }
+    playback.installOpen = false;
+    syncInstallUI();
+    renderPlayerBar();
+  }
+
+  function toggleInstallHelp(force) {
+    if (isStandalone() || !canUsePWA()) return;
+    playback.installOpen = typeof force === "boolean" ? force : !playback.installOpen;
+    if (playback.installOpen && !playback.queueOpen) playback.queueOpen = true;
+    syncInstallUI();
+    renderPlayerBar();
+  }
+
+  function clearResumePrompt() {
+    playback.needsResume = false;
+    if (playback.autoplayTimer) {
+      clearTimeout(playback.autoplayTimer);
+      playback.autoplayTimer = 0;
+    }
+  }
+
+  function isYouTubeActuallyPlaying() {
+    try {
+      const YTState = window.YT && window.YT.PlayerState;
+      if (!YTState || !playback.yt || typeof playback.yt.getPlayerState !== "function") {
+        return playback.isPlaying;
+      }
+      const state = playback.yt.getPlayerState();
+      return state === YTState.PLAYING || state === YTState.BUFFERING;
+    } catch (err) {
+      return playback.isPlaying;
+    }
+  }
+
+  function armAutoplayWatch(gen) {
+    if (playback.autoplayTimer) clearTimeout(playback.autoplayTimer);
+    playback.needsResume = false;
+    playback.autoplayTimer = setTimeout(() => {
+      if (gen !== playback.gen) return;
+      if (!playback.source || playback.source === "youtube-fallback") return;
+      const playing = playback.source === "youtube" ? isYouTubeActuallyPlaying() : playback.isPlaying;
+      if (!playing) {
+        playback.needsResume = true;
+        renderPlayerBar();
+      }
+    }, 1600);
+  }
+
+  function resumeBlockedPlayback() {
+    clearResumePrompt();
+    renderPlayerBar();
+    const item = currentPlayingItem();
+    if (!item || !playback.source || playback.source === "youtube-fallback") return;
+    try {
+      if (playback.source === "youtube" && playback.yt && playback.yt.playVideo) {
+        playback.yt.playVideo();
+        return;
+      }
+      if (playback.source === "spotify" && playback.sp && playback.sp.play) {
+        playback.sp.play();
+      }
+    } catch (err) { /* ignore */ }
+  }
+
+  function registerServiceWorker() {
+    if (!canUsePWA()) return;
+    if (!("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+  }
+
+  function bindPWA() {
+    if (btnResume) btnResume.addEventListener("click", resumeBlockedPlayback);
+    if (btnInstall) {
+      btnInstall.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleInstallHelp();
+      });
+    }
+    if (btnInstallAction) {
+      btnInstallAction.addEventListener("click", (e) => {
+        e.stopPropagation();
+        promptInstall();
+      });
+    }
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      syncInstallUI();
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      playback.installOpen = false;
+      syncInstallUI();
+    });
+    window.matchMedia("(display-mode: standalone)").addEventListener("change", syncInstallUI);
+    syncInstallUI();
+    registerServiceWorker();
+  }
+
+  function syncPlayerBarHeight() {
+    if (!playerBar) return;
+    document.documentElement.style.setProperty("--player-bar-h", `${playerBar.offsetHeight}px`);
+  }
+
+  function renderQueuePanel() {
+    if (!queueList) return;
+    if (!playback.queue.length) {
+      queueList.innerHTML = `<p class="queue-empty">佇列是空的。請在專輯中點可播放的曲目，或按「播放整張專輯」。</p>`;
+      return;
+    }
+    queueList.innerHTML = playback.queue.map((item, i) => {
+      const on = i === playback.index ? "is-on" : "";
+      const kind = item.youtubeId ? "官方 MV" : "Spotify";
+      return `<button type="button" class="queue-item ${on}" data-qindex="${i}">
+        <span class="qn">${i + 1}</span>
+        <span class="qt">${esc(item.shortTitle)}<span class="qs">${esc(item.albumTitle)}</span></span>
+        <span class="qg">${kind}</span>
+      </button>`;
+    }).join("");
+  }
+
+  function renderPlayerBar() {
+    if (!playerBar) return;
+    const item = currentPlayingItem();
+    const hasQueue = playback.queue.length > 0;
+    const canToggle = Boolean(item && playback.source && playback.source !== "youtube-fallback");
+
+    if (item) {
+      playerTitle.textContent = item.title;
+      playerAlbum.textContent = item.albumTitle;
+    } else {
+      playerTitle.textContent = "尚未選取曲目";
+      playerAlbum.textContent = "請在專輯中點曲目，或按「播放整張專輯」";
+    }
+
+    let hint = fileHint(item);
+    if (playback.needsResume && !hint) {
+      hint = "瀏覽器已暫停自動播放下一首，請點一下繼續。";
+    }
+    if (hint) {
+      playerHint.hidden = false;
+      playerHint.textContent = hint;
+    } else {
+      playerHint.hidden = true;
+      playerHint.textContent = "";
+    }
+    if (btnResume) btnResume.hidden = !playback.needsResume;
+    syncInstallUI();
+
+    btnPrev.disabled = !hasQueue;
+    btnNext.disabled = !hasQueue;
+    btnPlay.disabled = !canToggle;
+    btnPlay.innerHTML = playback.isPlaying ? ICON.pause : ICON.play;
+    btnPlay.setAttribute("aria-label", playback.isPlaying ? "暫停" : "播放");
+    btnPlay.title = playback.isPlaying ? "暫停" : "播放";
+
+    if (queueCount) queueCount.textContent = hasQueue ? String(playback.queue.length) : "";
+    btnQueue.classList.toggle("is-on", playback.queueOpen);
+    btnQueue.setAttribute("aria-expanded", playback.queueOpen ? "true" : "false");
+    queuePanel.hidden = !playback.queueOpen;
+    if (playback.queueOpen) renderQueuePanel();
+
+    const showYt = playback.source === "youtube";
+    const showSp = playback.source === "spotify";
+    const showFb = playback.source === "youtube-fallback";
+    ytHost.hidden = !showYt;
+    spHost.hidden = !showSp;
+    ytFallback.hidden = !showFb;
+    playerStage.classList.toggle("is-empty", !showYt && !showSp && !showFb);
+
+    if (showFb && item && item.youtubeId) {
+      ytFallback.innerHTML = youtubeWatchCard(item.youtubeId);
+    } else if (!showFb) {
+      ytFallback.innerHTML = "";
+    }
+
+    requestAnimationFrame(syncPlayerBarHeight);
+  }
+
+  function ensureYouTubeAPI() {
+    if (window.YT && window.YT.Player) return Promise.resolve();
+    if (ytApiPromise) return ytApiPromise;
+    ytApiPromise = new Promise((resolve, reject) => {
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () {
+        if (typeof prev === "function") prev();
+        resolve();
+      };
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      s.async = true;
+      s.onerror = () => reject(new Error("無法載入 YouTube 播放器"));
+      document.head.appendChild(s);
+    });
+    return ytApiPromise;
+  }
+
+  function ensureSpotifyAPI() {
+    if (window.__spotifyIframeApi) return Promise.resolve(window.__spotifyIframeApi);
+    if (spApiPromise) return spApiPromise;
+    spApiPromise = new Promise((resolve, reject) => {
+      const prev = window.onSpotifyIframeApiReady;
+      window.onSpotifyIframeApiReady = function (api) {
+        window.__spotifyIframeApi = api;
+        if (typeof prev === "function") prev(api);
+        resolve(api);
+      };
+      const s = document.createElement("script");
+      s.src = "https://open.spotify.com/embed/iframe-api/v1";
+      s.async = true;
+      s.onerror = () => reject(new Error("無法載入 Spotify 播放器"));
+      document.head.appendChild(s);
+    });
+    return spApiPromise;
+  }
+
+  function remountYouTubeTarget() {
+    ytHost.innerHTML = '<div id="yt-player"></div>';
+    playback.yt = null;
+  }
+
+  function remountSpotifyTarget() {
+    spHost.innerHTML = '<div id="sp-player"></div>';
+  }
+
+  function stopYouTube() {
+    try {
+      if (playback.yt && typeof playback.yt.pauseVideo === "function") playback.yt.pauseVideo();
+      if (playback.yt && typeof playback.yt.stopVideo === "function") playback.yt.stopVideo();
+    } catch (err) { /* ignore */ }
+  }
+
+  function stopSpotify() {
+    playback.spWasPlaying = false;
+    playback.spAdvanceArmed = false;
+    try {
+      if (playback.sp && typeof playback.sp.pause === "function") playback.sp.pause();
+    } catch (err) { /* ignore */ }
+  }
+
+  function onYouTubeStateChange(ev) {
+    // 重用同一個 YT.Player 時，事件是建立時綁定的；改比對目前曲目的 ytGen，才能更新按鈕並自動接下一首。
+    if (playback.ytGen !== playback.gen) return;
+    const YTState = window.YT && window.YT.PlayerState;
+    if (!YTState) return;
+    if (ev.data === YTState.ENDED) {
+      playback.isPlaying = false;
+      renderPlayerBar();
+      playOffset(1, { fromAuto: true });
+      return;
+    }
+    if (ev.data === YTState.PLAYING || ev.data === YTState.BUFFERING) {
+      playback.isPlaying = ev.data === YTState.PLAYING || playback.isPlaying;
+      if (ev.data === YTState.PLAYING) {
+        playback.needsResume = false;
+        if (playback.autoplayTimer) {
+          clearTimeout(playback.autoplayTimer);
+          playback.autoplayTimer = 0;
+        }
+      }
+    } else if (ev.data === YTState.PAUSED || ev.data === YTState.CUED) playback.isPlaying = false;
+    renderPlayerBar();
+  }
+
+  async function playYouTube(videoId, gen, autoplay) {
+    await ensureYouTubeAPI();
+    if (gen !== playback.gen) return;
+    playback.ytGen = gen;
+    ytHost.hidden = false;
+    spHost.hidden = true;
+    ytFallback.hidden = true;
+    playerStage.classList.remove("is-empty");
+    syncPlayerBarHeight();
+
+    if (playback.yt && typeof playback.yt.loadVideoById === "function") {
+      try {
+        if (autoplay) playback.yt.loadVideoById(videoId);
+        else playback.yt.cueVideoById(videoId);
+        return;
+      } catch (err) {
+        remountYouTubeTarget();
+      }
+    } else if (!document.getElementById("yt-player")) {
+      remountYouTubeTarget();
+    }
+
+    playback.yt = new window.YT.Player("yt-player", {
+      host: "https://www.youtube-nocookie.com",
+      width: "100%",
+      height: "100%",
+      videoId,
+      playerVars: {
+        autoplay: autoplay ? 1 : 0,
+        rel: 0,
+        modestbranding: 1,
+        playsinline: 1,
+        origin: location.origin,
+        enablejsapi: 1,
+      },
+      events: {
+        onReady: (ev) => {
+          if (playback.ytGen !== playback.gen) return;
+          if (autoplay && ev.target && ev.target.playVideo) ev.target.playVideo();
+        },
+        onStateChange: (ev) => onYouTubeStateChange(ev),
+        onError: () => {
+          if (playback.ytGen !== playback.gen) return;
+          playback.isPlaying = false;
+          if (playerHint) {
+            playerHint.hidden = false;
+            playerHint.textContent = "這首官方影片暫時無法在頁面內播放。請改用「在 YouTube 開啟」，或按下一首。";
+          }
+          renderPlayerBar();
+        },
+      },
+    });
+  }
+
+  function onSpotifyUpdate(data) {
+    // 重用同一個 Spotify controller 時，監聽器是建立時綁定的；改比對目前曲目的 spGen。
+    if (playback.spGen !== playback.gen) return;
+    if (!data) return;
+    const paused = Boolean(data.isPaused);
+    const duration = Number(data.duration) || 0;
+    const position = Number(data.position) || 0;
+    if (!paused) {
+      playback.isPlaying = true;
+      playback.spWasPlaying = true;
+      playback.needsResume = false;
+      if (playback.autoplayTimer) {
+        clearTimeout(playback.autoplayTimer);
+        playback.autoplayTimer = 0;
+      }
+      if (duration > 0 && position >= Math.max(0, duration - 1500)) {
+        playback.spAdvanceArmed = true;
+      } else if (duration > 0 && position < duration - 2000) {
+        playback.spAdvanceArmed = false;
+      }
+      renderPlayerBar();
+      return;
+    }
+    playback.isPlaying = false;
+    renderPlayerBar();
+    if (playback.spAdvanceArmed && playback.spWasPlaying && duration > 0 && position >= Math.max(0, duration - 2000)) {
+      playback.spAdvanceArmed = false;
+      playback.spWasPlaying = false;
+      playOffset(1, { fromAuto: true });
+    }
+  }
+
+  async function playSpotify(trackId, gen, autoplay) {
+    const api = await ensureSpotifyAPI();
+    if (gen !== playback.gen) return;
+    playback.spGen = gen;
+    ytHost.hidden = true;
+    spHost.hidden = false;
+    ytFallback.hidden = true;
+    playerStage.classList.remove("is-empty");
+    syncPlayerBarHeight();
+
+    const uri = `spotify:track:${trackId}`;
+    playback.spWasPlaying = false;
+    playback.spAdvanceArmed = false;
+
+    if (playback.sp && typeof playback.sp.loadUri === "function") {
+      try {
+        playback.sp.loadUri(uri);
+        if (autoplay && playback.sp.play) playback.sp.play();
+        return;
+      } catch (err) {
+        playback.sp = null;
+        remountSpotifyTarget();
+      }
+    } else {
+      remountSpotifyTarget();
+    }
+
+    const el = document.getElementById("sp-player");
+    api.createController(el, {
+      uri,
+      width: "100%",
+      height: "80",
+      theme: "dark",
+    }, (controller) => {
+      if (gen !== playback.gen) return;
+      playback.sp = controller;
+      if (controller.addListener) {
+        controller.addListener("playback_update", (ev) => {
+          onSpotifyUpdate((ev && ev.data) || ev);
+        });
+        controller.addListener("playback_started", () => {
+          if (playback.spGen !== playback.gen) return;
+          playback.isPlaying = true;
+          playback.spWasPlaying = true;
+          renderPlayerBar();
+        });
+      }
+      if (autoplay && controller.play) {
+        try { controller.play(); } catch (err) { /* 使用者可手動按播放 */ }
+      }
+    });
+  }
+
+  async function playAt(index, opts) {
+    const options = opts || {};
+    const autoplay = options.autoplay !== false;
+    if (!playback.queue.length) return;
+    const n = playback.queue.length;
+    let i = ((index % n) + n) % n;
+    playback.index = i;
+    const item = playback.queue[i];
+    const gen = ++playback.gen;
+    currentTrackKey = item.key;
+    if (currentId === item.albumId) refreshOpenDrawer();
+    else if (currentId) refreshOpenDrawer();
+
+    playback.isPlaying = false;
+    clearResumePrompt();
+
+    if (item.youtubeId && IS_FILE) {
+      stopYouTube();
+      stopSpotify();
+      playback.source = "youtube-fallback";
+      renderPlayerBar();
+      return;
+    }
+
+    try {
+      if (item.youtubeId) {
+        stopSpotify();
+        playback.source = "youtube";
+        renderPlayerBar();
+        await playYouTube(item.youtubeId, gen, autoplay);
+        if (options.fromAuto && autoplay && gen === playback.gen) armAutoplayWatch(gen);
+        return;
+      }
+      if (item.spotifyId) {
+        stopYouTube();
+        playback.source = "spotify";
+        renderPlayerBar();
+        await playSpotify(item.spotifyId, gen, autoplay);
+        if (options.fromAuto && autoplay && gen === playback.gen) armAutoplayWatch(gen);
+        return;
+      }
+    } catch (err) {
+      if (gen !== playback.gen) return;
+      playback.source = "";
+      playback.isPlaying = false;
+      if (playerHint) {
+        playerHint.hidden = false;
+        playerHint.textContent = "播放器載入失敗，請稍后再試，或改用官方平台開啟。";
+      }
+      renderPlayerBar();
+    }
+  }
+
+  function playOffset(delta, opts) {
+    if (!playback.queue.length) return;
+    const next = playback.index + (delta || 0);
+    const fromAuto = Boolean(opts && opts.fromAuto);
+    playAt(next, { autoplay: true, fromAuto });
+  }
+
+  function togglePlay() {
+    const item = currentPlayingItem();
+    if (!item || !playback.source || playback.source === "youtube-fallback") return;
+    try {
+      if (playback.source === "youtube" && playback.yt) {
+        const YTState = window.YT && window.YT.PlayerState;
+        const state = playback.yt.getPlayerState ? playback.yt.getPlayerState() : null;
+        if (YTState && state === YTState.PLAYING) playback.yt.pauseVideo();
+        else playback.yt.playVideo();
+        return;
+      }
+      if (playback.source === "spotify" && playback.sp) {
+        if (typeof playback.sp.togglePlay === "function") playback.sp.togglePlay();
+        else if (playback.isPlaying && playback.sp.pause) playback.sp.pause();
+        else if (playback.sp.play) playback.sp.play();
+      }
+    } catch (err) { /* ignore */ }
+  }
+
+  function startAlbumQueue(album, startKey) {
+    const items = playableItemsFromAlbum(album);
+    if (!items.length) {
+      renderPlayerBar();
+      return false;
+    }
+    let index = 0;
+    if (startKey) {
+      const found = items.findIndex((it) => it.key === startKey);
+      if (found >= 0) index = found;
+    }
+    playback.queue = items;
+    playAt(index, { autoplay: true });
+    return true;
+  }
+
+  function playAlbumById(id, startKey) {
+    const album = ALBUMS.find((a) => a.id === id);
+    if (!album) return;
+    startAlbumQueue(album, startKey);
+  }
+
+  function toggleQueuePanel(force) {
+    playback.queueOpen = typeof force === "boolean" ? force : !playback.queueOpen;
+    renderPlayerBar();
+  }
+
+  function bind() {
+    pills.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      category = btn.getAttribute("data-cat");
+      renderPills();
+      renderWall();
+    });
+    qInput.addEventListener("input", renderWall);
+    sortSel.addEventListener("change", renderWall);
+    if (btnPlayable) {
+      btnPlayable.addEventListener("click", () => {
+        playableOnly = !playableOnly;
+        renderPlayableBtn();
+        renderWall();
+      });
+    }
+    wall.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-id]");
+      if (!card) return;
+      currentTrackKey = null;
+      openAlbum(card.getAttribute("data-id"));
+    });
+    drawerBody.addEventListener("click", (e) => {
+      const lyricsBtn = e.target.closest("a.lyrics-btn, [data-lyrics]");
+      if (lyricsBtn) {
+        e.stopPropagation();
+        return;
+      }
+      const playAll = e.target.closest("[data-play-album]");
+      if (playAll && currentId) {
+        playAlbumById(currentId);
+        return;
+      }
+      const row = e.target.closest("button.track");
+      if (!row || !currentId) return;
+      const key = row.getAttribute("data-key");
+      currentTrackKey = key;
+      const album = ALBUMS.find((a) => a.id === currentId);
+      if (!album) return;
+      const track = (album.tracks || []).find((t) => t.key === key);
+      const hash = `#${currentId}/${key}`;
+      if (location.hash !== hash) history.replaceState(null, "", hash);
+      if (track && isPlayable(track)) {
+        playAlbumById(currentId, key);
+      } else {
+        refreshOpenDrawer();
+        const player = drawerBody.querySelector(".player");
+        if (player) player.scrollIntoView({ block: "nearest" });
+      }
+    });
+    closeBtn.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && playback.queueOpen) {
+        toggleQueuePanel(false);
+        e.stopPropagation();
+        return;
+      }
+      if (e.key === "Escape" && currentId) closeDrawer();
+    });
+    document.addEventListener("error", (e) => {
+      const img = e.target;
+      if (img && img.getAttribute && img.getAttribute("data-yt-thumb")) {
+        img.hidden = true;
+        const wrap = img.parentElement;
+        if (wrap) {
+          wrap.classList.add("is-fallback");
+          const fb = wrap.querySelector(".watch-thumb-fallback");
+          if (fb) fb.hidden = false;
+        }
+        return;
+      }
+      if (img && img.getAttribute && img.getAttribute("data-fallback")) {
+        const card = img.closest("[data-id]");
+        const id = (card && card.getAttribute("data-id")) || currentId;
+        const album = ALBUMS.find((a) => a.id === id);
+        if (!album) return;
+        img.replaceWith(document.createRange().createContextualFragment(placeholder(album, img.classList.contains("cover") ? "ph" : "ph")));
+      }
+    }, true);
+
+    if (btnPlay) btnPlay.addEventListener("click", togglePlay);
+    if (btnPrev) btnPrev.addEventListener("click", () => playOffset(-1));
+    if (btnNext) btnNext.addEventListener("click", () => playOffset(1));
+    if (btnQueue) btnQueue.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleQueuePanel();
+    });
+    if (queueList) {
+      queueList.addEventListener("click", (e) => {
+        const row = e.target.closest("[data-qindex]");
+        if (!row) return;
+        const i = Number(row.getAttribute("data-qindex"));
+        if (Number.isFinite(i)) playAt(i, { autoplay: true });
+      });
+    }
+    document.addEventListener("click", (e) => {
+      if (!playback.queueOpen) return;
+      if (playerBar && playerBar.contains(e.target)) return;
+      toggleQueuePanel(false);
+    });
+    window.addEventListener("resize", syncPlayerBarHeight);
+    if (window.ResizeObserver && playerBar) {
+      new ResizeObserver(syncPlayerBarHeight).observe(playerBar);
+    }
+    bindPWA();
+  }
+
+  function fromHash() {
+    const raw = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+    if (!raw) return;
+    const [id, key] = raw.split("/");
+    if (id) openAlbum(id, key || null);
+  }
+
+  countAlbums.textContent = String(ALBUMS.length);
+  countTracks.textContent = String(ALBUMS.reduce((n, a) => n + (a.tracks || []).length, 0));
+  renderPills();
+  renderPlayableBtn();
+  renderWall();
+  bind();
+  renderPlayerBar();
+  syncPlayerBarHeight();
+  fromHash();
+})();
+
+  </script>
+</body>
+</html>
